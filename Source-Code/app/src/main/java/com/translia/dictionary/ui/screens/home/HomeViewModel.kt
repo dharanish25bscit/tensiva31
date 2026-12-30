@@ -14,14 +14,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import java.util.Calendar
 
 data class HomeUiState(
     val isLoading: Boolean = true,
+    val welcomeTamil: String = "வணக்கம்!",
+    val welcomeEnglish: String = "Welcome back",
     val totalWords: Int = 0,
     val wordOfTheDay: DictionaryEntry? = null,
+    val dailyWords: List<DictionaryEntry> = emptyList(),
     val categories: List<CategoryInfo> = emptyList(),
+    val favourites: List<DictionaryEntry> = emptyList(),
     val recentHistory: List<HistoryEntry> = emptyList(),
-    val featuredWords: List<DictionaryEntry> = emptyList(),
     val savedCount: Int = 0
 )
 
@@ -31,27 +35,32 @@ class HomeViewModel(
 ) : ViewModel() {
 
     private val _wordOfTheDay = MutableStateFlow<DictionaryEntry?>(null)
-    private val _featuredWords = MutableStateFlow<List<DictionaryEntry>>(emptyList())
+    private val _dailyWords = MutableStateFlow<List<DictionaryEntry>>(emptyList())
     private val _isLoading = MutableStateFlow(true)
+
+    private val welcomePair: Pair<String, String> = computeWelcomeGreeting()
 
     val uiState: StateFlow<HomeUiState> = combine(
         repository.totalWordCount,
         repository.categories,
         repository.recentHistory,
         repository.bookmarkedWords,
-        combine(_wordOfTheDay, _featuredWords, _isLoading) { wotd, featured, loading ->
-            Triple(wotd, featured, loading)
+        combine(_wordOfTheDay, _dailyWords, _isLoading) { wotd, daily, loading ->
+            Triple(wotd, daily, loading)
         }
     ) { total, cats, history, bookmarks, local ->
-        val (wotd, featured, loading) = local
+        val (wotd, daily, loading) = local
         val bookmarkedIds = bookmarks.map { it.id }.toSet()
         HomeUiState(
             isLoading = loading,
+            welcomeTamil = welcomePair.first,
+            welcomeEnglish = welcomePair.second,
             totalWords = total,
             wordOfTheDay = wotd?.copy(isBookmarked = bookmarkedIds.contains(wotd.id)),
+            dailyWords = daily.map { it.copy(isBookmarked = bookmarkedIds.contains(it.id)) },
             categories = cats,
+            favourites = bookmarks.take(8),
             recentHistory = history.take(6),
-            featuredWords = featured.map { it.copy(isBookmarked = bookmarkedIds.contains(it.id)) },
             savedCount = bookmarks.size
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
@@ -59,8 +68,23 @@ class HomeViewModel(
     init {
         viewModelScope.launch {
             repository.ensureSeeded()
-            _wordOfTheDay.value = repository.getWordOfTheDay()
-            _featuredWords.value = repository.getFeaturedEntries(6)
+            val allEntries = repository.getAllEntries()
+            val wotd = repository.getWordOfTheDay()
+            val daySeed = Calendar.getInstance().let {
+                it.get(Calendar.YEAR) * 366 + it.get(Calendar.DAY_OF_YEAR)
+            }
+            val rotatedDaily = if (allEntries.isEmpty()) {
+                emptyList()
+            } else {
+                val start = (daySeed + 3) % allEntries.size
+                (0 until minOf(6, allEntries.size))
+                    .map { offset -> allEntries[(start + offset * 7) % allEntries.size] }
+                    .filter { it.id != wotd?.id }
+                    .distinctBy { it.id }
+                    .take(5)
+            }
+            _wordOfTheDay.value = wotd
+            _dailyWords.value = rotatedDaily
             _isLoading.value = false
         }
     }
@@ -73,6 +97,16 @@ class HomeViewModel(
 
     fun speakTamil(entry: DictionaryEntry) {
         speechManager.speakTamil(entry.tamilWord, entry.transliteration)
+    }
+
+    private fun computeWelcomeGreeting(): Pair<String, String> {
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        return when (hour) {
+            in 5..11 -> "காலை வணக்கம்!" to "Good morning"
+            in 12..16 -> "மதிய வணக்கம்!" to "Good afternoon"
+            in 17..20 -> "மாலை வணக்கம்!" to "Good evening"
+            else -> "வணக்கம்!" to "Happy learning tonight"
+        }
     }
 
     companion object {

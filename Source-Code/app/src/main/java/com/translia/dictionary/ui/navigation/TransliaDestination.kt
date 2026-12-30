@@ -1,6 +1,7 @@
 package com.translia.dictionary.ui.navigation
 
 import android.net.Uri
+import com.translia.dictionary.domain.model.LanguageDirection
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Home
@@ -17,9 +18,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 sealed class TransliaDestination(val route: String) {
     data object Splash : TransliaDestination("splash")
     data object Home : TransliaDestination("home")
-    data object Search : TransliaDestination("search?query={query}") {
-        fun createRoute(query: String = ""): String {
-            return if (query.isBlank()) "search" else "search?query=${Uri.encode(query)}"
+    data object Search : TransliaDestination("search?query={query}&direction={direction}") {
+        fun createRoute(
+            query: String = "",
+            direction: LanguageDirection? = null
+        ): String {
+            val encodedQuery = Uri.encode(query)
+            val directionValue = direction?.name.orEmpty()
+            return "search?query=$encodedQuery&direction=$directionValue"
         }
     }
     data object Bookmarks : TransliaDestination("bookmarks")

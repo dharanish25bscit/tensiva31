@@ -117,8 +117,8 @@ fun TransliaNavHost(
                 HomeScreen(
                     appContainer = appContainer,
                     defaultDirection = defaultDirection,
-                    onOpenSearch = { query ->
-                        navController.navigate(TransliaDestination.Search.createRoute(query)) {
+                    onOpenSearch = { query, direction ->
+                        navController.navigate(TransliaDestination.Search.createRoute(query, direction)) {
                             launchSingleTop = true
                         }
                     },
@@ -127,6 +127,15 @@ fun TransliaNavHost(
                     },
                     onOpenCategory = { categoryName ->
                         navController.navigate(TransliaDestination.CategoryWords.createRoute(categoryName))
+                    },
+                    onOpenFavourites = {
+                        navController.navigate(TransliaDestination.Bookmarks.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     },
                     onOpenPractice = {
                         navController.navigate(TransliaDestination.Practice.route) {
@@ -147,13 +156,22 @@ fun TransliaNavHost(
                         type = NavType.StringType
                         defaultValue = ""
                         nullable = true
+                    },
+                    navArgument("direction") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                        nullable = true
                     }
                 )
             ) { entry ->
                 val initialQuery = entry.arguments?.getString("query").orEmpty()
+                val rawDirection = entry.arguments?.getString("direction").orEmpty()
+                val resolvedDirection = LanguageDirection.entries.firstOrNull {
+                    it.name == rawDirection
+                } ?: defaultDirection
                 SearchScreen(
                     appContainer = appContainer,
-                    defaultDirection = defaultDirection,
+                    defaultDirection = resolvedDirection,
                     initialQuery = initialQuery,
                     onOpenWord = { wordId ->
                         navController.navigate(TransliaDestination.WordDetail.createRoute(wordId))
