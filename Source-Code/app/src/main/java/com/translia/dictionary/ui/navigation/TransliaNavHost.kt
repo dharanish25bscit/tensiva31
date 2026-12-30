@@ -25,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.translia.dictionary.di.AppContainer
 import com.translia.dictionary.domain.model.LanguageDirection
+import com.translia.dictionary.ui.screens.admin.AdminDashboardScreen
 import com.translia.dictionary.ui.screens.bookmarks.BookmarksScreen
 import com.translia.dictionary.ui.screens.category.CategoryWordsScreen
 import com.translia.dictionary.ui.screens.dashboard.DashboardScreen
@@ -332,6 +333,19 @@ fun TransliaNavHost(
 
             composable(TransliaDestination.Profile.route) {
                 ProfileScreen(
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                    onOpenAdmin = {
+                        navController.navigate(TransliaDestination.AdminDashboard.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.AdminDashboard.route) {
+                AdminDashboardScreen(
                     onBack = {
                         navController.popBackStack()
                     }

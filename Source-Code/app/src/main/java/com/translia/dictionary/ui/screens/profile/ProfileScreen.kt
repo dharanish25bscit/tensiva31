@@ -21,6 +21,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +44,7 @@ import com.translia.dictionary.ui.theme.GoldenYellowSecondary
 @Composable
 fun ProfileScreen(
     onBack: () -> Unit,
+    onOpenAdmin: () -> Unit = {},
     username: String = "@tensiva_learner"
 ) {
     val completedLessons = listOf(
@@ -211,6 +213,20 @@ fun ProfileScreen(
                         }
                     }
                 }
+            }
+
+            Button(
+                onClick = onOpenAdmin,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Text(
+                    text = "Open Admin Dashboard",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
     }
