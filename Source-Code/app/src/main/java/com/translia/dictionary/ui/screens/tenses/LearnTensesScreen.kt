@@ -47,7 +47,8 @@ import com.translia.dictionary.ui.theme.TerracottaPrimary
 @Composable
 fun LearnTensesScreen(
     onBack: () -> Unit,
-    onOpenPresentTenses: () -> Unit = {}
+    onOpenPresentTenses: () -> Unit = {},
+    onOpenPastTenses: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -150,6 +151,20 @@ fun LearnTensesScreen(
             ) {
                 Text(
                     text = "Explore Present Tenses",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Button(
+                onClick = onOpenPastTenses,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Text(
+                    text = "Explore Past Tenses",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
