@@ -34,6 +34,7 @@ sealed class TransliaDestination(val route: String) {
     data object Progress : TransliaDestination("progress")
     data object Leaderboard : TransliaDestination("leaderboard")
     data object Profile : TransliaDestination("profile")
+    data object AdminDashboard : TransliaDestination("admin_dashboard")
     data object Home : TransliaDestination("home")
     data object Search : TransliaDestination("search?query={query}&direction={direction}") {
         fun createRoute(
