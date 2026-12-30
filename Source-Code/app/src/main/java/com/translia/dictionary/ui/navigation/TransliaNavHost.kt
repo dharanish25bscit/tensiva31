@@ -34,6 +34,7 @@ import com.translia.dictionary.ui.screens.home.HomeScreen
 import com.translia.dictionary.ui.screens.leaderboard.LeaderboardScreen
 import com.translia.dictionary.ui.screens.login.LoginScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
+import com.translia.dictionary.ui.screens.profile.ProfileScreen
 import com.translia.dictionary.ui.screens.progress.ProgressScreen
 import com.translia.dictionary.ui.screens.search.SearchScreen
 import com.translia.dictionary.ui.screens.settings.SettingsScreen
@@ -330,7 +331,11 @@ fun TransliaNavHost(
             }
 
             composable(TransliaDestination.Profile.route) {
-                SettingsScreen(appContainer = appContainer)
+                ProfileScreen(
+                    onBack = {
+                        navController.popBackStack()
+                    }
+                )
             }
 
             composable(TransliaDestination.SignUp.route) {
