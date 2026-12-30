@@ -117,13 +117,14 @@ private val mcqQuestions = listOf(
 fun TenseQuizScreen(
     onBack: () -> Unit
 ) {
+    var quizQuestions by remember { mutableStateOf(mcqQuestions.shuffled()) }
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
     var selectedAnswers by remember { mutableStateOf<List<Int>>(emptyList()) }
     var score by remember { mutableIntStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
 
-    val currentQuestion = mcqQuestions[currentIndex]
+    val currentQuestion = quizQuestions[currentIndex]
 
     Scaffold(
         topBar = {
@@ -171,14 +172,14 @@ fun TenseQuizScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Marks: $score / ${mcqQuestions.size}",
+                            text = "Marks: $score / ${quizQuestions.size}",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold
                         )
                         Spacer(modifier = Modifier.height(16.dp))
 
-                        mcqQuestions.forEachIndexed { index, q ->
+                        quizQuestions.forEachIndexed { index, q ->
                             val userChoice = selectedAnswers.getOrNull(index)
                             val isRight = userChoice == q.correctIndex
                             Text(
@@ -206,6 +207,7 @@ fun TenseQuizScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Button(
                             onClick = {
+                                quizQuestions = mcqQuestions.shuffled()
                                 currentIndex = 0
                                 selectedOption = null
                                 selectedAnswers = emptyList()
@@ -230,7 +232,7 @@ fun TenseQuizScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Question ${currentIndex + 1} of ${mcqQuestions.size}",
+                        text = "Question ${currentIndex + 1} of ${quizQuestions.size}",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -243,7 +245,7 @@ fun TenseQuizScreen(
                 }
 
                 LinearProgressIndicator(
-                    progress = { (currentIndex + 1).toFloat() / mcqQuestions.size },
+                    progress = { (currentIndex + 1).toFloat() / quizQuestions.size },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -310,7 +312,7 @@ fun TenseQuizScreen(
                             Button(
                                 onClick = {
                                     selectedAnswers = selectedAnswers + (selectedOption ?: -1)
-                                    if (currentIndex + 1 < mcqQuestions.size) {
+                                    if (currentIndex + 1 < quizQuestions.size) {
                                         currentIndex++
                                         selectedOption = null
                                     } else {
@@ -323,7 +325,7 @@ fun TenseQuizScreen(
                                     .height(48.dp)
                             ) {
                                 Text(
-                                    text = if (currentIndex + 1 < mcqQuestions.size) "Next Question" else "See Results",
+                                    text = if (currentIndex + 1 < quizQuestions.size) "Next Question" else "See Results",
                                     fontWeight = FontWeight.SemiBold
                                 )
                             }
