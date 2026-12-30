@@ -27,6 +27,7 @@ import com.translia.dictionary.di.AppContainer
 import com.translia.dictionary.domain.model.LanguageDirection
 import com.translia.dictionary.ui.screens.bookmarks.BookmarksScreen
 import com.translia.dictionary.ui.screens.category.CategoryWordsScreen
+import com.translia.dictionary.ui.screens.dashboard.DashboardScreen
 import com.translia.dictionary.ui.screens.detail.WordDetailScreen
 import com.translia.dictionary.ui.screens.forgotpassword.ForgotPasswordScreen
 import com.translia.dictionary.ui.screens.home.HomeScreen
@@ -119,7 +120,7 @@ fun TransliaNavHost(
             composable(TransliaDestination.Login.route) {
                 LoginScreen(
                     onLoginSuccess = {
-                        navController.navigate(TransliaDestination.Home.route) {
+                        navController.navigate(TransliaDestination.Dashboard.route) {
                             popUpTo(TransliaDestination.Login.route) { inclusive = true }
                             launchSingleTop = true
                         }
@@ -145,10 +146,35 @@ fun TransliaNavHost(
                 )
             }
 
+            composable(TransliaDestination.Dashboard.route) {
+                DashboardScreen(
+                    onOpenDictionary = {
+                        navController.navigate(TransliaDestination.Home.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenSearch = {
+                        navController.navigate("search") {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenPractice = {
+                        navController.navigate(TransliaDestination.Practice.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenBookmarks = {
+                        navController.navigate(TransliaDestination.Bookmarks.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
             composable(TransliaDestination.SignUp.route) {
                 SignUpScreen(
                     onSignUpSuccess = {
-                        navController.navigate(TransliaDestination.Home.route) {
+                        navController.navigate(TransliaDestination.Dashboard.route) {
                             popUpTo(TransliaDestination.Login.route) { inclusive = true }
                             launchSingleTop = true
                         }
