@@ -55,6 +55,7 @@ import com.translia.dictionary.domain.model.DictionaryEntry
 import com.translia.dictionary.domain.model.LanguageDirection
 import com.translia.dictionary.ui.components.PartOfSpeechBadge
 import com.translia.dictionary.ui.components.SectionHeader
+import com.translia.dictionary.ui.components.TransliaCompactLogo
 import com.translia.dictionary.ui.components.WordCard
 import com.translia.dictionary.ui.theme.HeroDarkBrownEnd
 import com.translia.dictionary.ui.theme.HeroDarkBrownStart
@@ -255,17 +256,26 @@ private fun HeroHeader(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
-                    Text(
-                        text = "TRANSLIA",
-                        style = MaterialTheme.typography.displaySmall.copy(letterSpacing = 2.5.sp),
-                        color = HeroWarmCreamOverlay
-                    )
-                    Text(
-                        text = "தமிழ் ↔ English Dictionary",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = HeroWarmCreamOverlay.copy(alpha = 0.88f)
-                    )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    TransliaCompactLogo(size = 46.dp)
+                    Column {
+                        Text(
+                            text = "TRANSLIA",
+                            style = MaterialTheme.typography.displaySmall.copy(letterSpacing = 2.5.sp),
+                            color = HeroWarmCreamOverlay
+                        )
+                        Text(
+                            text = "Learn Tamil and English together",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = HeroWarmCreamOverlay.copy(alpha = 0.88f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
                 Surface(
                     shape = RoundedCornerShape(14.dp),

@@ -15,6 +15,7 @@ import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class TransliaDestination(val route: String) {
+    data object Splash : TransliaDestination("splash")
     data object Home : TransliaDestination("home")
     data object Search : TransliaDestination("search?query={query}") {
         fun createRoute(query: String = ""): String {

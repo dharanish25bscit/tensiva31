@@ -20,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BookmarkRemove
 import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.AlertDialog
@@ -49,6 +48,7 @@ import com.translia.dictionary.BuildConfig
 import com.translia.dictionary.di.AppContainer
 import com.translia.dictionary.domain.model.ThemeMode
 import com.translia.dictionary.ui.components.DirectionSelectorRow
+import com.translia.dictionary.ui.components.TransliaCompactLogo
 import kotlin.math.roundToInt
 
 private enum class ConfirmAction { HISTORY, BOOKMARKS, QUIZ_STATS }
@@ -250,21 +250,22 @@ fun SettingsScreen(appContainer: AppContainer) {
         ) {
             Row(
                 modifier = Modifier.padding(16.dp),
-                verticalAlignment = Alignment.Top
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Info,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(modifier = Modifier.width(12.dp))
+                TransliaCompactLogo(size = 48.dp)
+                Spacer(modifier = Modifier.width(14.dp))
                 Column {
                     Text(
                         text = "TRANSLIA v${BuildConfig.VERSION_NAME}",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
+                    Text(
+                        text = "Learn Tamil and English together",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = "Offline Tamil ↔ English dictionary crafted with Jetpack Compose, Material 3, SQLite, DataStore, and clean layered architecture.",
                         style = MaterialTheme.typography.bodySmall,

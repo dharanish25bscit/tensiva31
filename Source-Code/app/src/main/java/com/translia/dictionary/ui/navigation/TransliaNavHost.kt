@@ -32,6 +32,7 @@ import com.translia.dictionary.ui.screens.home.HomeScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
 import com.translia.dictionary.ui.screens.search.SearchScreen
 import com.translia.dictionary.ui.screens.settings.SettingsScreen
+import com.translia.dictionary.ui.screens.splash.SplashScreen
 
 @Composable
 fun TransliaNavHost(
@@ -96,11 +97,22 @@ fun TransliaNavHost(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = TransliaDestination.Home.route,
+            startDestination = TransliaDestination.Splash.route,
             modifier = Modifier.padding(innerPadding),
             enterTransition = { fadeIn() },
             exitTransition = { fadeOut() }
         ) {
+            composable(TransliaDestination.Splash.route) {
+                SplashScreen(
+                    onFinished = {
+                        navController.navigate(TransliaDestination.Home.route) {
+                            popUpTo(TransliaDestination.Splash.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
             composable(TransliaDestination.Home.route) {
                 HomeScreen(
                     appContainer = appContainer,
