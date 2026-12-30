@@ -20,6 +20,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Update
+import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,7 +46,8 @@ import com.translia.dictionary.ui.theme.TerracottaPrimary
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LearnTensesScreen(
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenPresentTenses: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -138,6 +140,20 @@ fun LearnTensesScreen(
                     "We are going to learn Tamil."
                 )
             )
+
+            Button(
+                onClick = onOpenPresentTenses,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Text(
+                    text = "Explore Present Tenses",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
         }
     }
 }
