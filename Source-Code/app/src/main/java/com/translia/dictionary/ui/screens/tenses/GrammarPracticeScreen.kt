@@ -89,7 +89,8 @@ fun GrammarPracticeScreen(
     onBack: () -> Unit,
     onOpenFillInBlank: () -> Unit = {},
     onOpenErrorCorrection: () -> Unit = {},
-    onOpenMatching: () -> Unit = {}
+    onOpenMatching: () -> Unit = {},
+    onOpenSentenceBuilder: () -> Unit = {}
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
@@ -221,6 +222,17 @@ fun GrammarPracticeScreen(
                 ) {
                     Text(
                         text = "Try Tense Matching Activity",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = onOpenSentenceBuilder,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Write Your Own Sentences",
                         fontWeight = FontWeight.SemiBold
                     )
                 }
