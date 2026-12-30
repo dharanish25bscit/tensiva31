@@ -29,11 +29,16 @@ import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -165,6 +170,51 @@ fun DashboardScreen(
                     icon = Icons.Outlined.TrendingUp,
                     accentColor = SageGreenTertiary,
                     modifier = Modifier.weight(1f)
+                )
+            }
+
+            // Learning Levels
+            var selectedLevel by remember { mutableStateOf("Beginner") }
+            val levelDescription = when (selectedLevel) {
+                "Beginner" -> "Start with Simple Present, Simple Past, and Simple Future."
+                "Intermediate" -> "Master Continuous and Perfect tenses with daily examples."
+                else -> "Challenge yourself with Perfect Continuous tenses and error correction."
+            }
+
+            Text(
+                text = "Learning Level",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf("Beginner", "Intermediate", "Advanced").forEach { level ->
+                    FilterChip(
+                        selected = selectedLevel == level,
+                        onClick = { selectedLevel = level },
+                        label = {
+                            Text(
+                                text = level,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    )
+                }
+            }
+
+            ElevatedCard(
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "$selectedLevel: $levelDescription",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(14.dp)
                 )
             }
 
