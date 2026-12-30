@@ -38,6 +38,7 @@ import com.translia.dictionary.ui.screens.settings.SettingsScreen
 import com.translia.dictionary.ui.screens.signup.SignUpScreen
 import com.translia.dictionary.ui.screens.splash.SplashScreen
 import com.translia.dictionary.ui.screens.tenses.LearnTensesScreen
+import com.translia.dictionary.ui.screens.tenses.PastTensesScreen
 import com.translia.dictionary.ui.screens.tenses.PresentTensesScreen
 
 @Composable
@@ -192,6 +193,19 @@ fun TransliaNavHost(
                         navController.navigate(TransliaDestination.PresentTenses.route) {
                             launchSingleTop = true
                         }
+                    },
+                    onOpenPastTenses = {
+                        navController.navigate(TransliaDestination.PastTenses.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.PastTenses.route) {
+                PastTensesScreen(
+                    onBack = {
+                        navController.popBackStack()
                     }
                 )
             }
