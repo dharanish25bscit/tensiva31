@@ -82,8 +82,12 @@ fun FutureTensesScreen(
         ) {
             FutureTenseCard(
                 title = "1. Simple Future",
+                definition = "Describes predictions, promises, and actions that will happen in the future.",
                 formula = "Subject + will + Base Verb",
-                usage = "Used for predictions, promises, and actions that will happen in the future.",
+                rules = listOf(
+                    "Use 'will' for all subjects followed by the base verb.",
+                    "Use 'will not' (won't) for negative sentences."
+                ),
                 icon = Icons.Outlined.Update,
                 accentColor = TerracottaPrimary,
                 examples = listOf(
@@ -95,8 +99,12 @@ fun FutureTensesScreen(
 
             FutureTenseCard(
                 title = "2. Future Continuous",
+                definition = "Describes an ongoing action that will be happening at a specific time in the future.",
                 formula = "Subject + will be + Verb-ing",
-                usage = "Used for an ongoing action that will be happening at a specific time in the future.",
+                rules = listOf(
+                    "Use 'will be' for all subjects.",
+                    "Always add -ing to the main verb."
+                ),
                 icon = Icons.Outlined.PlayCircle,
                 accentColor = SageGreenTertiary,
                 examples = listOf(
@@ -108,8 +116,12 @@ fun FutureTensesScreen(
 
             FutureTenseCard(
                 title = "3. Future Perfect",
-                formula = "Subject + will have + Past Participle",
-                usage = "Used for an action that will be completed before a specific time in the future.",
+                definition = "Describes an action that will be completed before a specific time in the future.",
+                formula = "Subject + will have + Past Participle (V3)",
+                rules = listOf(
+                    "Use 'will have' for all subjects.",
+                    "Use the past participle (V3) form of the verb."
+                ),
                 icon = Icons.Outlined.CheckCircle,
                 accentColor = GoldenYellowSecondary,
                 examples = listOf(
@@ -121,8 +133,12 @@ fun FutureTensesScreen(
 
             FutureTenseCard(
                 title = "4. Future Perfect Continuous",
+                definition = "Describes an ongoing action that will continue up until a specific point in the future.",
                 formula = "Subject + will have been + Verb-ing",
-                usage = "Used for an ongoing action that will continue up until a specific point in the future.",
+                rules = listOf(
+                    "Use 'will have been' for all subjects followed by Verb-ing.",
+                    "Often used with 'for' (duration) and 'by' (future point)."
+                ),
                 icon = Icons.Outlined.Loop,
                 accentColor = TerracottaPrimary,
                 examples = listOf(
@@ -138,8 +154,9 @@ fun FutureTensesScreen(
 @Composable
 private fun FutureTenseCard(
     title: String,
+    definition: String,
     formula: String,
-    usage: String,
+    rules: List<String>,
     icon: ImageVector,
     accentColor: Color,
     examples: List<String>
@@ -175,6 +192,21 @@ private fun FutureTenseCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
+            Text(
+                text = "Definition:",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = definition,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
             Surface(
                 color = accentColor.copy(alpha = 0.12f),
                 shape = RoundedCornerShape(10.dp),
@@ -192,10 +224,20 @@ private fun FutureTenseCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = usage,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = "Rules:",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            rules.forEach { rule ->
+                Text(
+                    text = "• $rule",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 2.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 

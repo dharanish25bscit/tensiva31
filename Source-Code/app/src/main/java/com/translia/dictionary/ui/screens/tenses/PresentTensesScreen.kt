@@ -82,8 +82,12 @@ fun PresentTensesScreen(
         ) {
             PresentTenseCard(
                 title = "1. Simple Present",
+                definition = "Describes habits, daily routines, facts, and general truths.",
                 formula = "Subject + Base Verb (+ s/es)",
-                usage = "Used for habits, daily routines, and general truths.",
+                rules = listOf(
+                    "Add -s or -es to the verb for he, she, it, or singular nouns.",
+                    "Use 'do/does' + base verb for questions and negatives."
+                ),
                 icon = Icons.Outlined.Schedule,
                 accentColor = TerracottaPrimary,
                 examples = listOf(
@@ -95,8 +99,12 @@ fun PresentTensesScreen(
 
             PresentTenseCard(
                 title = "2. Present Continuous",
+                definition = "Describes actions happening right now or temporary ongoing situations.",
                 formula = "Subject + am/is/are + Verb-ing",
-                usage = "Used for actions happening right now or temporary situations.",
+                rules = listOf(
+                    "Use 'am' with I, 'is' with he/she/it, and 'are' with you/we/they.",
+                    "Always add -ing to the main verb."
+                ),
                 icon = Icons.Outlined.PlayCircle,
                 accentColor = SageGreenTertiary,
                 examples = listOf(
@@ -108,8 +116,12 @@ fun PresentTensesScreen(
 
             PresentTenseCard(
                 title = "3. Present Perfect",
-                formula = "Subject + have/has + Past Participle",
-                usage = "Used for past actions with a result in the present or life experiences.",
+                definition = "Describes past actions that have a result in the present or life experiences.",
+                formula = "Subject + have/has + Past Participle (V3)",
+                rules = listOf(
+                    "Use 'has' with he/she/it and 'have' with I/you/we/they.",
+                    "Use the past participle (V3) form of the verb."
+                ),
                 icon = Icons.Outlined.CheckCircle,
                 accentColor = GoldenYellowSecondary,
                 examples = listOf(
@@ -121,8 +133,12 @@ fun PresentTensesScreen(
 
             PresentTenseCard(
                 title = "4. Present Perfect Continuous",
+                definition = "Describes actions that started in the past and are still continuing now.",
                 formula = "Subject + have/has + been + Verb-ing",
-                usage = "Used for actions that started in the past and are still continuing now.",
+                rules = listOf(
+                    "Use 'have been' or 'has been' followed by Verb-ing.",
+                    "Often used with 'for' (duration) or 'since' (starting point)."
+                ),
                 icon = Icons.Outlined.Loop,
                 accentColor = TerracottaPrimary,
                 examples = listOf(
@@ -138,8 +154,9 @@ fun PresentTensesScreen(
 @Composable
 private fun PresentTenseCard(
     title: String,
+    definition: String,
     formula: String,
-    usage: String,
+    rules: List<String>,
     icon: ImageVector,
     accentColor: Color,
     examples: List<String>
@@ -175,6 +192,21 @@ private fun PresentTenseCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
+            Text(
+                text = "Definition:",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = definition,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
             Surface(
                 color = accentColor.copy(alpha = 0.12f),
                 shape = RoundedCornerShape(10.dp),
@@ -192,10 +224,20 @@ private fun PresentTenseCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = usage,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = "Rules:",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            rules.forEach { rule ->
+                Text(
+                    text = "• $rule",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 2.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 

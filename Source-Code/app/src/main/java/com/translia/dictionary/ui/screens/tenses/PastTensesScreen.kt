@@ -82,8 +82,12 @@ fun PastTensesScreen(
         ) {
             PastTenseCard(
                 title = "1. Simple Past",
+                definition = "Describes completed actions at a specific time in the past.",
                 formula = "Subject + Past Verb (V2)",
-                usage = "Used for completed actions at a specific time in the past.",
+                rules = listOf(
+                    "Add -ed to regular verbs; use the V2 form for irregular verbs.",
+                    "Use 'did' + base verb for questions and negatives."
+                ),
                 icon = Icons.Outlined.History,
                 accentColor = TerracottaPrimary,
                 examples = listOf(
@@ -95,8 +99,12 @@ fun PastTensesScreen(
 
             PastTenseCard(
                 title = "2. Past Continuous",
+                definition = "Describes an ongoing action in the past, often interrupted by another event.",
                 formula = "Subject + was/were + Verb-ing",
-                usage = "Used for an ongoing action in the past, often interrupted by another event.",
+                rules = listOf(
+                    "Use 'was' with I/he/she/it and 'were' with you/we/they.",
+                    "Always add -ing to the main verb."
+                ),
                 icon = Icons.Outlined.PlayCircle,
                 accentColor = SageGreenTertiary,
                 examples = listOf(
@@ -108,8 +116,12 @@ fun PastTensesScreen(
 
             PastTenseCard(
                 title = "3. Past Perfect",
-                formula = "Subject + had + Past Participle",
-                usage = "Used for an action that was completed before another past action.",
+                definition = "Describes an action that was completed before another past action.",
+                formula = "Subject + had + Past Participle (V3)",
+                rules = listOf(
+                    "Use 'had' for all subjects (singular and plural).",
+                    "Use the past participle (V3) form of the verb."
+                ),
                 icon = Icons.Outlined.CheckCircle,
                 accentColor = GoldenYellowSecondary,
                 examples = listOf(
@@ -121,8 +133,12 @@ fun PastTensesScreen(
 
             PastTenseCard(
                 title = "4. Past Perfect Continuous",
+                definition = "Describes an ongoing action that started in the past and continued up to another point in the past.",
                 formula = "Subject + had + been + Verb-ing",
-                usage = "Used for an ongoing action that started in the past and continued up to another point in the past.",
+                rules = listOf(
+                    "Use 'had been' for all subjects followed by Verb-ing.",
+                    "Often paired with 'for' or 'since' to show duration."
+                ),
                 icon = Icons.Outlined.Loop,
                 accentColor = TerracottaPrimary,
                 examples = listOf(
@@ -138,8 +154,9 @@ fun PastTensesScreen(
 @Composable
 private fun PastTenseCard(
     title: String,
+    definition: String,
     formula: String,
-    usage: String,
+    rules: List<String>,
     icon: ImageVector,
     accentColor: Color,
     examples: List<String>
@@ -175,6 +192,21 @@ private fun PastTenseCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
+            Text(
+                text = "Definition:",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = definition,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
             Surface(
                 color = accentColor.copy(alpha = 0.12f),
                 shape = RoundedCornerShape(10.dp),
@@ -192,10 +224,20 @@ private fun PastTenseCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = usage,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = "Rules:",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary
             )
+            Spacer(modifier = Modifier.height(4.dp))
+            rules.forEach { rule ->
+                Text(
+                    text = "• $rule",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 2.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
