@@ -33,6 +33,7 @@ import com.translia.dictionary.ui.screens.login.LoginScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
 import com.translia.dictionary.ui.screens.search.SearchScreen
 import com.translia.dictionary.ui.screens.settings.SettingsScreen
+import com.translia.dictionary.ui.screens.signup.SignUpScreen
 import com.translia.dictionary.ui.screens.splash.SplashScreen
 
 @Composable
@@ -121,6 +122,25 @@ fun TransliaNavHost(
                             popUpTo(TransliaDestination.Login.route) { inclusive = true }
                             launchSingleTop = true
                         }
+                    },
+                    onNavigateToSignUp = {
+                        navController.navigate(TransliaDestination.SignUp.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.SignUp.route) {
+                SignUpScreen(
+                    onSignUpSuccess = {
+                        navController.navigate(TransliaDestination.Home.route) {
+                            popUpTo(TransliaDestination.Login.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onNavigateToLogin = {
+                        navController.popBackStack()
                     }
                 )
             }
