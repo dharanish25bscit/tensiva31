@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="translia_indigo">#1E3A5F</color>
+    <color name="translia_indigo_deep">#142842</color>
+    <color name="translia_saffron">#C86D2D</color>
+    <color name="translia_emerald">#2E6B5B</color>
+    <color name="translia_ivory">#FBF8F3</color>
+    <color name="translia_ink">#0F141A</color>
+</resources>
