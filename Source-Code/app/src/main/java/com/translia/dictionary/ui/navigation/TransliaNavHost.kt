@@ -31,6 +31,7 @@ import com.translia.dictionary.ui.screens.dashboard.DashboardScreen
 import com.translia.dictionary.ui.screens.detail.WordDetailScreen
 import com.translia.dictionary.ui.screens.forgotpassword.ForgotPasswordScreen
 import com.translia.dictionary.ui.screens.home.HomeScreen
+import com.translia.dictionary.ui.screens.leaderboard.LeaderboardScreen
 import com.translia.dictionary.ui.screens.login.LoginScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
 import com.translia.dictionary.ui.screens.progress.ProgressScreen
@@ -295,6 +296,19 @@ fun TransliaNavHost(
 
             composable(TransliaDestination.Progress.route) {
                 ProgressScreen(
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                    onOpenLeaderboard = {
+                        navController.navigate(TransliaDestination.Leaderboard.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.Leaderboard.route) {
+                LeaderboardScreen(
                     onBack = {
                         navController.popBackStack()
                     }
