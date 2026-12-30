@@ -37,6 +37,7 @@ import com.translia.dictionary.ui.screens.search.SearchScreen
 import com.translia.dictionary.ui.screens.settings.SettingsScreen
 import com.translia.dictionary.ui.screens.signup.SignUpScreen
 import com.translia.dictionary.ui.screens.splash.SplashScreen
+import com.translia.dictionary.ui.screens.tenses.LearnTensesScreen
 
 @Composable
 fun TransliaNavHost(
@@ -182,20 +183,9 @@ fun TransliaNavHost(
             }
 
             composable(TransliaDestination.LearnTenses.route) {
-                HomeScreen(
-                    appContainer = appContainer,
-                    defaultDirection = defaultDirection,
-                    onOpenSearch = { query, direction ->
-                        navController.navigate(TransliaDestination.Search.createRoute(query, direction))
-                    },
-                    onOpenWord = { wordId ->
-                        navController.navigate(TransliaDestination.WordDetail.createRoute(wordId))
-                    },
-                    onOpenCategory = { categoryName ->
-                        navController.navigate(TransliaDestination.CategoryWords.createRoute(categoryName))
-                    },
-                    onOpenPractice = {
-                        navController.navigate(TransliaDestination.Practice.route)
+                LearnTensesScreen(
+                    onBack = {
+                        navController.popBackStack()
                     }
                 )
             }
