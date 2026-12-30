@@ -86,7 +86,8 @@ private val dailyExercises = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GrammarPracticeScreen(
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenFillInBlank: () -> Unit = {}
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
@@ -188,6 +189,17 @@ fun GrammarPracticeScreen(
                     progress = { (currentIndex + 1).toFloat() / dailyExercises.size },
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                OutlinedButton(
+                    onClick = onOpenFillInBlank,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Try Fill-in-the-Blank Exercise",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
 
                 ElevatedCard(
                     shape = RoundedCornerShape(18.dp),
