@@ -26,6 +26,7 @@ import androidx.navigation.navArgument
 import com.translia.dictionary.di.AppContainer
 import com.translia.dictionary.domain.model.LanguageDirection
 import com.translia.dictionary.ui.screens.admin.AdminDashboardScreen
+import com.translia.dictionary.ui.screens.assistant.GrammarAssistantScreen
 import com.translia.dictionary.ui.screens.bookmarks.BookmarksScreen
 import com.translia.dictionary.ui.screens.category.CategoryWordsScreen
 import com.translia.dictionary.ui.screens.dashboard.DashboardScreen
@@ -192,6 +193,19 @@ fun TransliaNavHost(
                         navController.navigate(TransliaDestination.Profile.route) {
                             launchSingleTop = true
                         }
+                    },
+                    onOpenAssistant = {
+                        navController.navigate(TransliaDestination.GrammarAssistant.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.GrammarAssistant.route) {
+                GrammarAssistantScreen(
+                    onBack = {
+                        navController.popBackStack()
                     }
                 )
             }
