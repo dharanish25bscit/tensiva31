@@ -33,6 +33,7 @@ import com.translia.dictionary.ui.screens.forgotpassword.ForgotPasswordScreen
 import com.translia.dictionary.ui.screens.home.HomeScreen
 import com.translia.dictionary.ui.screens.login.LoginScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
+import com.translia.dictionary.ui.screens.progress.ProgressScreen
 import com.translia.dictionary.ui.screens.search.SearchScreen
 import com.translia.dictionary.ui.screens.settings.SettingsScreen
 import com.translia.dictionary.ui.screens.signup.SignUpScreen
@@ -293,10 +294,9 @@ fun TransliaNavHost(
             }
 
             composable(TransliaDestination.Progress.route) {
-                BookmarksScreen(
-                    appContainer = appContainer,
-                    onOpenWord = { wordId ->
-                        navController.navigate(TransliaDestination.WordDetail.createRoute(wordId))
+                ProgressScreen(
+                    onBack = {
+                        navController.popBackStack()
                     }
                 )
             }
