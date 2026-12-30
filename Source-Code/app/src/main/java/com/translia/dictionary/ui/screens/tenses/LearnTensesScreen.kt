@@ -245,6 +245,59 @@ fun LearnTensesScreen(
                 }
             }
 
+            // Question Formation Section
+            ElevatedCard(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.elevatedCardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                ),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Text(
+                        text = "Question Formation",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = "To form a question (interrogative sentence), place the helping verb (do/does, did, is/are, will) before the subject.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = "Formula: (Wh-Word) + Helping Verb + Subject + Main Verb + Object?",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "Examples:",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    listOf(
+                        "Simple Present: Does she read a book every day?",
+                        "Present Continuous: Are they playing in the park?",
+                        "Simple Past: Did you visit your grandparents?",
+                        "Simple Future: Will he come to school tomorrow?",
+                        "Wh-Question: Where did they go yesterday?"
+                    ).forEach { example ->
+                        Text(
+                            text = "• $example",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+
             Button(
                 onClick = onOpenPresentTenses,
                 shape = RoundedCornerShape(14.dp),
