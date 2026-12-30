@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -42,14 +43,17 @@ import kotlinx.coroutines.delay
 
 private data class McqQuestion(
     val category: String,
+    val difficulty: String,
     val question: String,
     val options: List<String>,
     val correctIndex: Int
 )
 
 private val mcqQuestions = listOf(
+    // Easy
     McqQuestion(
         category = "Simple Present",
+        difficulty = "Easy",
         question = "Which sentence is in the Simple Present tense?",
         options = listOf(
             "A. She is reading a book.",
@@ -60,7 +64,33 @@ private val mcqQuestions = listOf(
         correctIndex = 1
     ),
     McqQuestion(
+        category = "Simple Past",
+        difficulty = "Easy",
+        question = "Complete the sentence: 'I ___ to school yesterday.'",
+        options = listOf(
+            "A. walk",
+            "B. walks",
+            "C. walked",
+            "D. will walk"
+        ),
+        correctIndex = 2
+    ),
+    McqQuestion(
+        category = "Simple Future",
+        difficulty = "Easy",
+        question = "Complete the sentence: 'She ___ you tomorrow.'",
+        options = listOf(
+            "A. will call",
+            "B. called",
+            "C. is calling",
+            "D. calls"
+        ),
+        correctIndex = 0
+    ),
+    // Medium
+    McqQuestion(
         category = "Past Continuous",
+        difficulty = "Medium",
         question = "Complete the sentence: 'They ___ dinner when I arrived.'",
         options = listOf(
             "A. were having",
@@ -72,6 +102,7 @@ private val mcqQuestions = listOf(
     ),
     McqQuestion(
         category = "Present Perfect",
+        difficulty = "Medium",
         question = "Choose the correct form: 'I ___ my keys. I cannot find them.'",
         options = listOf(
             "A. lose",
@@ -83,6 +114,7 @@ private val mcqQuestions = listOf(
     ),
     McqQuestion(
         category = "Future Continuous",
+        difficulty = "Medium",
         question = "Which sentence uses the Future Continuous tense?",
         options = listOf(
             "A. I will finish the work.",
@@ -92,8 +124,10 @@ private val mcqQuestions = listOf(
         ),
         correctIndex = 3
     ),
+    // Hard
     McqQuestion(
         category = "Past Perfect",
+        difficulty = "Hard",
         question = "Complete the sentence: 'The train ___ before we reached the station.'",
         options = listOf(
             "A. had left",
@@ -105,6 +139,7 @@ private val mcqQuestions = listOf(
     ),
     McqQuestion(
         category = "Present Perfect Continuous",
+        difficulty = "Hard",
         question = "Choose the correct option: 'It ___ since morning.'",
         options = listOf(
             "A. is raining",
@@ -113,6 +148,18 @@ private val mcqQuestions = listOf(
             "D. will rain"
         ),
         correctIndex = 1
+    ),
+    McqQuestion(
+        category = "Future Perfect Continuous",
+        difficulty = "Hard",
+        question = "Complete: 'By next year, she ___ here for ten years.'",
+        options = listOf(
+            "A. will work",
+            "B. is working",
+            "C. will have been working",
+            "D. has worked"
+        ),
+        correctIndex = 2
     )
 )
 
@@ -121,7 +168,12 @@ private val mcqQuestions = listOf(
 fun TenseQuizScreen(
     onBack: () -> Unit
 ) {
-    var quizQuestions by remember { mutableStateOf(mcqQuestions.shuffled()) }
+    var selectedDifficulty by remember { mutableStateOf("All") }
+    fun questionsFor(difficulty: String): List<McqQuestion> {
+        val pool = if (difficulty == "All") mcqQuestions else mcqQuestions.filter { it.difficulty == difficulty }
+        return pool.shuffled()
+    }
+    var quizQuestions by remember { mutableStateOf(questionsFor("All")) }
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
     var selectedAnswers by remember { mutableStateOf<List<Int>>(emptyList()) }
@@ -225,7 +277,7 @@ fun TenseQuizScreen(
                         Spacer(modifier = Modifier.height(10.dp))
                         Button(
                             onClick = {
-                                quizQuestions = mcqQuestions.shuffled()
+                                quizQuestions = questionsFor(selectedDifficulty)
                                 currentIndex = 0
                                 selectedOption = null
                                 selectedAnswers = emptyList()
@@ -246,6 +298,28 @@ fun TenseQuizScreen(
                     }
                 }
             } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf("All", "Easy", "Medium", "Hard").forEach { diff ->
+                        FilterChip(
+                            selected = selectedDifficulty == diff,
+                            onClick = {
+                                selectedDifficulty = diff
+                                quizQuestions = questionsFor(diff)
+                                currentIndex = 0
+                                selectedOption = null
+                                selectedAnswers = emptyList()
+                                score = 0
+                                remainingSeconds = 60
+                                isFinished = false
+                            },
+                            label = { Text(diff) }
+                        )
+                    }
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
