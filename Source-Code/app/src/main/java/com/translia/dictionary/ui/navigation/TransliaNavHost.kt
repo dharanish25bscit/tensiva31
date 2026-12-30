@@ -38,6 +38,7 @@ import com.translia.dictionary.ui.screens.settings.SettingsScreen
 import com.translia.dictionary.ui.screens.signup.SignUpScreen
 import com.translia.dictionary.ui.screens.splash.SplashScreen
 import com.translia.dictionary.ui.screens.tenses.FutureTensesScreen
+import com.translia.dictionary.ui.screens.tenses.GrammarPracticeScreen
 import com.translia.dictionary.ui.screens.tenses.LearnTensesScreen
 import com.translia.dictionary.ui.screens.tenses.PastTensesScreen
 import com.translia.dictionary.ui.screens.tenses.PresentTensesScreen
@@ -163,7 +164,7 @@ fun TransliaNavHost(
                         }
                     },
                     onOpenPractice = {
-                        navController.navigate(TransliaDestination.Practice.route) {
+                        navController.navigate(TransliaDestination.GrammarPractice.route) {
                             launchSingleTop = true
                         }
                     },
@@ -210,6 +211,14 @@ fun TransliaNavHost(
 
             composable(TransliaDestination.FutureTenses.route) {
                 FutureTensesScreen(
+                    onBack = {
+                        navController.popBackStack()
+                    }
+                )
+            }
+
+            composable(TransliaDestination.GrammarPractice.route) {
+                GrammarPracticeScreen(
                     onBack = {
                         navController.popBackStack()
                     }
