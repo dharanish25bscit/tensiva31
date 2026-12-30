@@ -49,7 +49,8 @@ fun LearnTensesScreen(
     onBack: () -> Unit,
     onOpenPresentTenses: () -> Unit = {},
     onOpenPastTenses: () -> Unit = {},
-    onOpenFutureTenses: () -> Unit = {}
+    onOpenFutureTenses: () -> Unit = {},
+    onOpenQuickReference: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -403,6 +404,20 @@ fun LearnTensesScreen(
             ) {
                 Text(
                     text = "Explore Future Tenses",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+
+            Button(
+                onClick = onOpenQuickReference,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Text(
+                    text = "12 Tenses Quick Reference",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
