@@ -119,6 +119,7 @@ fun TenseQuizScreen(
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
+    var selectedAnswers by remember { mutableStateOf<List<Int>>(emptyList()) }
     var score by remember { mutableIntStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
 
@@ -170,16 +171,44 @@ fun TenseQuizScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "Your Score: $score / ${mcqQuestions.size}",
+                            text = "Marks: $score / ${mcqQuestions.size}",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.SemiBold
                         )
-                        Spacer(modifier = Modifier.height(20.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        mcqQuestions.forEachIndexed { index, q ->
+                            val userChoice = selectedAnswers.getOrNull(index)
+                            val isRight = userChoice == q.correctIndex
+                            Text(
+                                text = "${index + 1}. ${q.question}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            if (userChoice != null) {
+                                Text(
+                                    text = "Your answer: ${q.options[userChoice]}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (isRight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
+                                )
+                            }
+                            Text(
+                                text = "Correct answer: ${q.options[q.correctIndex]}",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
                         Button(
                             onClick = {
                                 currentIndex = 0
                                 selectedOption = null
+                                selectedAnswers = emptyList()
                                 score = 0
                                 isFinished = false
                             },
@@ -280,6 +309,7 @@ fun TenseQuizScreen(
                             Spacer(modifier = Modifier.height(16.dp))
                             Button(
                                 onClick = {
+                                    selectedAnswers = selectedAnswers + (selectedOption ?: -1)
                                     if (currentIndex + 1 < mcqQuestions.size) {
                                         currentIndex++
                                         selectedOption = null
