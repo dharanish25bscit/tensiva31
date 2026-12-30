@@ -29,6 +29,7 @@ import com.translia.dictionary.ui.screens.bookmarks.BookmarksScreen
 import com.translia.dictionary.ui.screens.category.CategoryWordsScreen
 import com.translia.dictionary.ui.screens.detail.WordDetailScreen
 import com.translia.dictionary.ui.screens.home.HomeScreen
+import com.translia.dictionary.ui.screens.login.LoginScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
 import com.translia.dictionary.ui.screens.search.SearchScreen
 import com.translia.dictionary.ui.screens.settings.SettingsScreen
@@ -105,8 +106,19 @@ fun TransliaNavHost(
             composable(TransliaDestination.Splash.route) {
                 SplashScreen(
                     onFinished = {
-                        navController.navigate(TransliaDestination.Home.route) {
+                        navController.navigate(TransliaDestination.Login.route) {
                             popUpTo(TransliaDestination.Splash.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.Login.route) {
+                LoginScreen(
+                    onLoginSuccess = {
+                        navController.navigate(TransliaDestination.Home.route) {
+                            popUpTo(TransliaDestination.Login.route) { inclusive = true }
                             launchSingleTop = true
                         }
                     }

@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class TransliaDestination(val route: String) {
     data object Splash : TransliaDestination("splash")
+    data object Login : TransliaDestination("login")
     data object Home : TransliaDestination("home")
     data object Search : TransliaDestination("search?query={query}&direction={direction}") {
         fun createRoute(
