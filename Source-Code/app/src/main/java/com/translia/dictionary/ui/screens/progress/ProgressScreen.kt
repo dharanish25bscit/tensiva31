@@ -18,6 +18,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,7 +49,8 @@ private data class QuizScoreRecord(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProgressScreen(
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenLeaderboard: () -> Unit = {}
 ) {
     val completedLessons = listOf(
         CompletedLesson("What are Tenses?", "Introduction"),
@@ -225,6 +227,20 @@ fun ProgressScreen(
                         }
                     }
                 }
+            }
+
+            Button(
+                onClick = onOpenLeaderboard,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+            ) {
+                Text(
+                    text = "View Leaderboard",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
     }
