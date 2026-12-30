@@ -28,6 +28,7 @@ import com.translia.dictionary.domain.model.LanguageDirection
 import com.translia.dictionary.ui.screens.bookmarks.BookmarksScreen
 import com.translia.dictionary.ui.screens.category.CategoryWordsScreen
 import com.translia.dictionary.ui.screens.detail.WordDetailScreen
+import com.translia.dictionary.ui.screens.forgotpassword.ForgotPasswordScreen
 import com.translia.dictionary.ui.screens.home.HomeScreen
 import com.translia.dictionary.ui.screens.login.LoginScreen
 import com.translia.dictionary.ui.screens.practice.PracticeScreen
@@ -127,6 +128,19 @@ fun TransliaNavHost(
                         navController.navigate(TransliaDestination.SignUp.route) {
                             launchSingleTop = true
                         }
+                    },
+                    onNavigateToForgotPassword = {
+                        navController.navigate(TransliaDestination.ForgotPassword.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.ForgotPassword.route) {
+                ForgotPasswordScreen(
+                    onBackToLogin = {
+                        navController.popBackStack()
                     }
                 )
             }
