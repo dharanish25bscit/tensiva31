@@ -23,18 +23,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 private data class McqQuestion(
     val category: String,
@@ -123,6 +127,20 @@ fun TenseQuizScreen(
     var selectedAnswers by remember { mutableStateOf<List<Int>>(emptyList()) }
     var score by remember { mutableIntStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
+    var timerEnabled by remember { mutableStateOf(true) }
+    var remainingSeconds by remember { mutableIntStateOf(60) }
+
+    LaunchedEffect(timerEnabled, isFinished, quizQuestions) {
+        if (timerEnabled && !isFinished) {
+            while (remainingSeconds > 0 && !isFinished) {
+                delay(1000L)
+                remainingSeconds--
+            }
+            if (remainingSeconds == 0) {
+                isFinished = true
+            }
+        }
+    }
 
     val currentQuestion = quizQuestions[currentIndex]
 
@@ -212,6 +230,7 @@ fun TenseQuizScreen(
                                 selectedOption = null
                                 selectedAnswers = emptyList()
                                 score = 0
+                                remainingSeconds = 60
                                 isFinished = false
                             },
                             shape = RoundedCornerShape(14.dp),
@@ -227,6 +246,41 @@ fun TenseQuizScreen(
                     }
                 }
             } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Timer (60s)",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (timerEnabled) {
+                            Text(
+                                text = "${remainingSeconds}s  ",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = if (remainingSeconds <= 10) {
+                                    MaterialTheme.colorScheme.error
+                                } else {
+                                    MaterialTheme.colorScheme.primary
+                                }
+                            )
+                        }
+                        Switch(
+                            checked = timerEnabled,
+                            onCheckedChange = { enabled ->
+                                timerEnabled = enabled
+                                if (enabled && remainingSeconds == 0) {
+                                    remainingSeconds = 60
+                                }
+                            }
+                        )
+                    }
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
