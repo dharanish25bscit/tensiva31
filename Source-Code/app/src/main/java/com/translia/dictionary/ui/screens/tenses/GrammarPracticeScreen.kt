@@ -88,7 +88,8 @@ private val dailyExercises = listOf(
 fun GrammarPracticeScreen(
     onBack: () -> Unit,
     onOpenFillInBlank: () -> Unit = {},
-    onOpenErrorCorrection: () -> Unit = {}
+    onOpenErrorCorrection: () -> Unit = {},
+    onOpenMatching: () -> Unit = {}
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
@@ -209,6 +210,17 @@ fun GrammarPracticeScreen(
                 ) {
                     Text(
                         text = "Try Fix Tense Mistakes",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = onOpenMatching,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Try Tense Matching Activity",
                         fontWeight = FontWeight.SemiBold
                     )
                 }
