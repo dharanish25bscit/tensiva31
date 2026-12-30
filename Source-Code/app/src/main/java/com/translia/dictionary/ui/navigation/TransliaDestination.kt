@@ -30,6 +30,7 @@ sealed class TransliaDestination(val route: String) {
     data object FillInBlank : TransliaDestination("fill_in_blank")
     data object TenseErrorCorrection : TransliaDestination("tense_error_correction")
     data object TenseMatching : TransliaDestination("tense_matching")
+    data object SentenceBuilder : TransliaDestination("sentence_builder")
     data object Quiz : TransliaDestination("quiz")
     data object Progress : TransliaDestination("progress")
     data object Leaderboard : TransliaDestination("leaderboard")
