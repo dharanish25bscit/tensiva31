@@ -43,6 +43,7 @@ import com.translia.dictionary.ui.screens.tenses.GrammarPracticeScreen
 import com.translia.dictionary.ui.screens.tenses.LearnTensesScreen
 import com.translia.dictionary.ui.screens.tenses.PastTensesScreen
 import com.translia.dictionary.ui.screens.tenses.PresentTensesScreen
+import com.translia.dictionary.ui.screens.tenses.TenseErrorCorrectionScreen
 import com.translia.dictionary.ui.screens.tenses.TenseQuizScreen
 
 @Composable
@@ -228,6 +229,19 @@ fun TransliaNavHost(
                         navController.navigate(TransliaDestination.FillInBlank.route) {
                             launchSingleTop = true
                         }
+                    },
+                    onOpenErrorCorrection = {
+                        navController.navigate(TransliaDestination.TenseErrorCorrection.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.TenseErrorCorrection.route) {
+                TenseErrorCorrectionScreen(
+                    onBack = {
+                        navController.popBackStack()
                     }
                 )
             }
