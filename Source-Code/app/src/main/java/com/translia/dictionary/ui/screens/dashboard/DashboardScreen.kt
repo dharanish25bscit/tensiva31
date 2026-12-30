@@ -59,7 +59,8 @@ fun DashboardScreen(
     onOpenPractice: () -> Unit,
     onOpenQuiz: () -> Unit,
     onOpenProgress: () -> Unit,
-    onOpenProfile: () -> Unit
+    onOpenProfile: () -> Unit,
+    onOpenAssistant: () -> Unit = {}
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -288,6 +289,7 @@ fun DashboardScreen(
 
             // Daily Highlight Card
             ElevatedCard(
+                onClick = onOpenAssistant,
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.elevatedCardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
