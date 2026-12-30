@@ -47,6 +47,7 @@ import com.translia.dictionary.ui.screens.tenses.PastTensesScreen
 import com.translia.dictionary.ui.screens.tenses.PresentTensesScreen
 import com.translia.dictionary.ui.screens.tenses.TenseErrorCorrectionScreen
 import com.translia.dictionary.ui.screens.tenses.TenseMatchingScreen
+import com.translia.dictionary.ui.screens.tenses.TenseQuickReferenceScreen
 import com.translia.dictionary.ui.screens.tenses.TenseQuizScreen
 
 @Composable
@@ -211,6 +212,19 @@ fun TransliaNavHost(
                         navController.navigate(TransliaDestination.FutureTenses.route) {
                             launchSingleTop = true
                         }
+                    },
+                    onOpenQuickReference = {
+                        navController.navigate(TransliaDestination.TenseQuickReference.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable(TransliaDestination.TenseQuickReference.route) {
+                TenseQuickReferenceScreen(
+                    onBack = {
+                        navController.popBackStack()
                     }
                 )
             }
