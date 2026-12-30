@@ -22,45 +22,56 @@ data class SeedEntry(
 
 object DictionarySeedLoader {
 
-    private const val SEED_ASSET_NAME = "dictionary_seed.json"
+    private val SEED_ASSET_FILES = listOf(
+        "dictionary_seed.json",
+        "dictionary_seed_extra.json"
+    )
 
     fun load(context: Context): List<SeedEntry> {
-        val rawJson = context.assets.open(SEED_ASSET_NAME).bufferedReader().use { it.readText() }
-        val jsonArray = JSONArray(rawJson)
-        val entries = ArrayList<SeedEntry>(jsonArray.length())
+        val entries = ArrayList<SeedEntry>()
+        val seenKeys = HashSet<String>()
 
-        for (i in 0 until jsonArray.length()) {
-            val obj = jsonArray.getJSONObject(i)
+        SEED_ASSET_FILES.forEach { fileName ->
+            val rawJson = context.assets.open(fileName).bufferedReader().use { it.readText() }
+            val jsonArray = JSONArray(rawJson)
 
-            val examplesArray = obj.optJSONArray("examples") ?: JSONArray()
-            val examples = ArrayList<ExampleSentence>(examplesArray.length())
-            for (j in 0 until examplesArray.length()) {
-                val ex = examplesArray.getJSONObject(j)
-                examples.add(
-                    ExampleSentence(
-                        tamil = ex.optString("ta"),
-                        transliteration = ex.optString("tr"),
-                        english = ex.optString("en")
+            for (i in 0 until jsonArray.length()) {
+                val obj = jsonArray.getJSONObject(i)
+                val enWord = obj.getString("en").trim()
+                val taWord = obj.getString("ta").trim()
+                val uniqueKey = "${enWord.lowercase()}|$taWord"
+                if (!seenKeys.add(uniqueKey)) continue
+
+                val examplesArray = obj.optJSONArray("examples") ?: JSONArray()
+                val examples = ArrayList<ExampleSentence>(examplesArray.length())
+                for (j in 0 until examplesArray.length()) {
+                    val ex = examplesArray.getJSONObject(j)
+                    examples.add(
+                        ExampleSentence(
+                            tamil = ex.optString("ta"),
+                            transliteration = ex.optString("tr"),
+                            english = ex.optString("en")
+                        )
+                    )
+                }
+
+                entries.add(
+                    SeedEntry(
+                        englishWord = enWord,
+                        tamilWord = taWord,
+                        transliteration = obj.optString("tr"),
+                        ipa = obj.optString("ipa"),
+                        partOfSpeech = PartOfSpeech.fromRaw(obj.optString("pos", "NOUN")),
+                        category = obj.optString("cat", "General"),
+                        englishDefinition = obj.optString("enDef"),
+                        tamilDefinition = obj.optString("taDef"),
+                        examples = examples,
+                        synonyms = obj.optJSONArray("synonyms").toStringList(),
+                        antonyms = obj.optJSONArray("antonyms").toStringList(),
+                        note = obj.optString("note")
                     )
                 )
             }
-
-            entries.add(
-                SeedEntry(
-                    englishWord = obj.getString("en"),
-                    tamilWord = obj.getString("ta"),
-                    transliteration = obj.optString("tr"),
-                    ipa = obj.optString("ipa"),
-                    partOfSpeech = PartOfSpeech.fromRaw(obj.optString("pos", "NOUN")),
-                    category = obj.optString("cat", "General"),
-                    englishDefinition = obj.optString("enDef"),
-                    tamilDefinition = obj.optString("taDef"),
-                    examples = examples,
-                    synonyms = obj.optJSONArray("synonyms").toStringList(),
-                    antonyms = obj.optJSONArray("antonyms").toStringList(),
-                    note = obj.optString("note")
-                )
-            )
         }
         return entries
     }

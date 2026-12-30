@@ -73,6 +73,30 @@ class SearchMatcherTest {
         assertEquals("Read", results.first().englishWord)
     }
 
+    @Test
+    fun filtersByTamilStartingLetter() {
+        val results = SearchMatcher.rankAndFilter(
+            entries = sampleEntries,
+            query = "",
+            direction = LanguageDirection.TAMIL_TO_ENGLISH,
+            partOfSpeech = null,
+            tamilStartingLetter = "வ"
+        )
+        assertEquals(1, results.size)
+        assertEquals("வணக்கம்", results.first().tamilWord)
+    }
+
+    @Test
+    fun sortsByTamilWordWhenInTamilToEnglishMode() {
+        val results = SearchMatcher.rankAndFilter(
+            entries = sampleEntries,
+            query = "",
+            direction = LanguageDirection.TAMIL_TO_ENGLISH,
+            partOfSpeech = null
+        )
+        assertEquals("அன்பு", results.first().tamilWord)
+    }
+
     private fun entry(
         id: Int,
         en: String,

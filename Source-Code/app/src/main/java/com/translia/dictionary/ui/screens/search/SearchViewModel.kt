@@ -18,6 +18,7 @@ data class SearchUiState(
     val query: String = "",
     val direction: LanguageDirection = LanguageDirection.AUTO,
     val selectedPos: PartOfSpeech? = null,
+    val selectedTamilLetter: String? = null,
     val results: List<DictionaryEntry> = emptyList(),
     val isLoading: Boolean = true
 )
@@ -47,13 +48,32 @@ class SearchViewModel(
     }
 
     fun onDirectionChange(direction: LanguageDirection) {
-        _uiState.update { it.copy(direction = direction) }
+        _uiState.update {
+            it.copy(
+                direction = direction,
+                selectedTamilLetter = if (direction == LanguageDirection.ENGLISH_TO_TAMIL) null else it.selectedTamilLetter
+            )
+        }
         executeSearch()
     }
 
     fun onPosSelected(pos: PartOfSpeech?) {
         _uiState.update { current ->
             current.copy(selectedPos = if (current.selectedPos == pos) null else pos)
+        }
+        executeSearch()
+    }
+
+    fun onTamilLetterSelected(letter: String?) {
+        _uiState.update { current ->
+            current.copy(selectedTamilLetter = if (current.selectedTamilLetter == letter) null else letter)
+        }
+        executeSearch()
+    }
+
+    fun clearFilters() {
+        _uiState.update {
+            it.copy(query = "", selectedPos = null, selectedTamilLetter = null)
         }
         executeSearch()
     }
@@ -75,13 +95,22 @@ class SearchViewModel(
         speechManager.speakTamil(entry.tamilWord, entry.transliteration)
     }
 
+    fun speakEnglish(entry: DictionaryEntry) {
+        speechManager.speakEnglish(entry.englishWord)
+    }
+
+    fun speakSentence(tamil: String, transliteration: String) {
+        speechManager.speakTamil(tamil, transliteration)
+    }
+
     private fun executeSearch() {
         val current = _uiState.value
         viewModelScope.launch {
             val matches = repository.search(
                 query = current.query,
                 direction = current.direction,
-                partOfSpeech = current.selectedPos
+                partOfSpeech = current.selectedPos,
+                tamilStartingLetter = current.selectedTamilLetter
             )
             _uiState.update { it.copy(results = matches, isLoading = false) }
         }

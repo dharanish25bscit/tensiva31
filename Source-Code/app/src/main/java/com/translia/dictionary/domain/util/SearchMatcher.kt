@@ -8,6 +8,10 @@ object SearchMatcher {
 
     private val tamilUnicodeRegex = Regex("[\\u0B80-\\u0BFF]")
 
+    val quickTamilLetters: List<String> = listOf(
+        "அ", "ஆ", "இ", "உ", "எ", "ஒ", "க", "ச", "த", "ந", "ப", "ம", "ய", "வ"
+    )
+
     fun containsTamilScript(text: String): Boolean = tamilUnicodeRegex.containsMatchIn(text)
 
     fun resolveDirection(query: String, selected: LanguageDirection): LanguageDirection {
@@ -45,11 +49,21 @@ object SearchMatcher {
         return text.trim().replace(Regex("\\s+"), " ")
     }
 
+    fun filterByTamilStartingLetter(
+        entries: List<DictionaryEntry>,
+        letter: String?
+    ): List<DictionaryEntry> {
+        val clean = letter?.trim().orEmpty()
+        if (clean.isEmpty()) return entries
+        return entries.filter { it.tamilWord.trim().startsWith(clean) }
+    }
+
     fun rankAndFilter(
         entries: List<DictionaryEntry>,
         query: String,
         direction: LanguageDirection,
-        partOfSpeech: PartOfSpeech?
+        partOfSpeech: PartOfSpeech?,
+        tamilStartingLetter: String? = null
     ): List<DictionaryEntry> {
         val posFiltered = if (partOfSpeech == null) {
             entries
@@ -57,23 +71,35 @@ object SearchMatcher {
             entries.filter { it.partOfSpeech == partOfSpeech }
         }
 
+        val letterFiltered = filterByTamilStartingLetter(posFiltered, tamilStartingLetter)
+
         val trimmed = query.trim()
         if (trimmed.isEmpty()) {
-            return posFiltered.sortedBy { it.englishWord.lowercase() }
+            return if (direction == LanguageDirection.TAMIL_TO_ENGLISH) {
+                letterFiltered.sortedBy { it.tamilWord }
+            } else {
+                letterFiltered.sortedBy { it.englishWord.lowercase() }
+            }
         }
 
         val effectiveDirection = resolveDirection(trimmed, direction)
         val normLatin = normalizeLatin(trimmed)
         val normTamil = normalizeTamil(trimmed)
 
-        return posFiltered
+        return letterFiltered
             .mapNotNull { entry ->
                 val score = computeScore(entry, normLatin, normTamil, effectiveDirection)
                 if (score > 0) entry to score else null
             }
             .sortedWith(
                 compareByDescending<Pair<DictionaryEntry, Int>> { it.second }
-                    .thenBy { it.first.englishWord.length }
+                    .thenBy {
+                        if (effectiveDirection == LanguageDirection.TAMIL_TO_ENGLISH) {
+                            it.first.tamilWord.length
+                        } else {
+                            it.first.englishWord.length
+                        }
+                    }
                     .thenBy { it.first.englishWord.lowercase() }
             )
             .map { it.first }

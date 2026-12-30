@@ -106,6 +106,30 @@ class DictionaryDatabaseHelper(
         }
     }
 
+    /**
+     * Inserts newly added seed entries without clearing existing bookmarks or history.
+     */
+    fun insertMissingEntries(entries: List<SeedEntry>): Int {
+        val existingKeys = HashSet<String>()
+        readableDatabase.rawQuery(
+            "SELECT $COL_ENGLISH, $COL_TAMIL FROM $TABLE_WORDS",
+            null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                val en = cursor.getString(0).trim().lowercase()
+                val ta = cursor.getString(1).trim()
+                existingKeys.add("$en|$ta")
+            }
+        }
+
+        val missing = entries.filter {
+            !existingKeys.contains("${it.englishWord.trim().lowercase()}|${it.tamilWord.trim()}")
+        }
+        if (missing.isEmpty()) return 0
+        seedEntries(missing)
+        return missing.size
+    }
+
     fun getAllEntries(): List<DictionaryEntry> {
         val query = """
             SELECT w.*, CASE WHEN b.$COL_ENTRY_ID IS NOT NULL THEN 1 ELSE 0 END AS is_bookmarked

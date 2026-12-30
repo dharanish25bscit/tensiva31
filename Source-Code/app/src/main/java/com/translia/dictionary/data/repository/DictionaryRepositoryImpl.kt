@@ -44,9 +44,12 @@ class DictionaryRepositoryImpl(
         seedMutex.withLock {
             if (seeded) return
             withContext(Dispatchers.IO) {
+                val entries = DictionarySeedLoader.load(context)
                 if (dbHelper.getWordCount() == 0) {
-                    val entries = DictionarySeedLoader.load(context)
                     dbHelper.seedEntries(entries)
+                } else {
+                    // Preserve user bookmarks & history while adding any expanded corpus entries.
+                    dbHelper.insertMissingEntries(entries)
                 }
                 refreshReactiveState()
                 seeded = true
@@ -98,12 +101,13 @@ class DictionaryRepositoryImpl(
     override suspend fun search(
         query: String,
         direction: LanguageDirection,
-        partOfSpeech: PartOfSpeech?
+        partOfSpeech: PartOfSpeech?,
+        tamilStartingLetter: String?
     ): List<DictionaryEntry> {
         ensureSeeded()
         return withContext(Dispatchers.IO) {
             val all = dbHelper.getAllEntries()
-            SearchMatcher.rankAndFilter(all, query, direction, partOfSpeech)
+            SearchMatcher.rankAndFilter(all, query, direction, partOfSpeech, tamilStartingLetter)
         }
     }
 
