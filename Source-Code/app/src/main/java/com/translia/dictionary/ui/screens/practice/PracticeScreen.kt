@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,7 +51,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.translia.dictionary.di.AppContainer
 import com.translia.dictionary.ui.components.PartOfSpeechBadge
-import com.translia.dictionary.ui.theme.SuccessGreen
+import com.translia.dictionary.ui.theme.SuccessSage
+import com.translia.dictionary.ui.theme.SuccessSageDark
 
 @Composable
 fun PracticeScreen(
@@ -477,15 +479,20 @@ private fun QuizSection(
             val isCorrect = index == question.correctOptionIndex
             val isSelected = index == state.selectedOption
 
+            val successColor = if (MaterialTheme.colorScheme.background.luminance() < 0.5f) {
+                SuccessSageDark
+            } else {
+                SuccessSage
+            }
             val bgColor = when {
                 !answered -> MaterialTheme.colorScheme.surface
-                isCorrect -> SuccessGreen.copy(alpha = 0.16f)
+                isCorrect -> successColor.copy(alpha = 0.18f)
                 isSelected && !isCorrect -> MaterialTheme.colorScheme.error.copy(alpha = 0.16f)
                 else -> MaterialTheme.colorScheme.surface
             }
             val borderColor = when {
                 !answered -> MaterialTheme.colorScheme.outlineVariant
-                isCorrect -> SuccessGreen
+                isCorrect -> successColor
                 isSelected && !isCorrect -> MaterialTheme.colorScheme.error
                 else -> MaterialTheme.colorScheme.outlineVariant
             }
@@ -513,7 +520,7 @@ private fun QuizSection(
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
                             contentDescription = "Correct",
-                            tint = SuccessGreen,
+                            tint = successColor,
                             modifier = Modifier.size(20.dp)
                         )
                     }

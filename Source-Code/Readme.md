@@ -30,7 +30,7 @@ app/src/main/java/com/translia/dictionary/
 │   ├── speech/                    # Android TextToSpeech wrapper
 │   └── repository/                # Repository implementation
 └── ui/
-    ├── theme/                     # Editorial Indigo / Saffron / Ivory M3 theme
+    ├── theme/                     # Warm Cream, Terracotta, Sage, Gold & Dark Brown M3 theme
     ├── navigation/                # Routes, bottom nav bar & NavHost
     ├── components/                # Reusable bilingual UI components
     ├── util/                      # Share & clipboard helpers

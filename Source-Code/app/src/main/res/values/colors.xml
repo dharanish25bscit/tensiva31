@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="translia_indigo">#1E3A5F</color>
-    <color name="translia_indigo_deep">#142842</color>
-    <color name="translia_saffron">#C86D2D</color>
-    <color name="translia_emerald">#2E6B5B</color>
-    <color name="translia_ivory">#FBF8F3</color>
-    <color name="translia_ink">#0F141A</color>
+    <color name="translia_terracotta">#B85334</color>
+    <color name="translia_dark_brown">#2E2017</color>
+    <color name="translia_espresso">#1E1510</color>
+    <color name="translia_golden_yellow">#C99214</color>
+    <color name="translia_sage_green">#637A58</color>
+    <color name="translia_cream">#F9F2E4</color>
 </resources>

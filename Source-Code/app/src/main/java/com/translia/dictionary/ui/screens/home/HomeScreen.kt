@@ -41,7 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,6 +56,11 @@ import com.translia.dictionary.domain.model.LanguageDirection
 import com.translia.dictionary.ui.components.PartOfSpeechBadge
 import com.translia.dictionary.ui.components.SectionHeader
 import com.translia.dictionary.ui.components.WordCard
+import com.translia.dictionary.ui.theme.HeroDarkBrownEnd
+import com.translia.dictionary.ui.theme.HeroDarkBrownStart
+import com.translia.dictionary.ui.theme.HeroTerracottaEnd
+import com.translia.dictionary.ui.theme.HeroTerracottaStart
+import com.translia.dictionary.ui.theme.HeroWarmCreamOverlay
 
 @Composable
 fun HomeScreen(
@@ -228,11 +233,13 @@ private fun HeroHeader(
     defaultDirection: LanguageDirection,
     onSearchClick: () -> Unit
 ) {
+    val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val gradient = Brush.verticalGradient(
-        colors = listOf(
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
-        )
+        colors = if (isDark) {
+            listOf(HeroDarkBrownStart, HeroDarkBrownEnd)
+        } else {
+            listOf(HeroTerracottaStart, HeroTerracottaEnd)
+        }
     )
 
     Box(
@@ -252,22 +259,22 @@ private fun HeroHeader(
                     Text(
                         text = "TRANSLIA",
                         style = MaterialTheme.typography.displaySmall.copy(letterSpacing = 2.5.sp),
-                        color = MaterialTheme.colorScheme.onPrimary
+                        color = HeroWarmCreamOverlay
                     )
                     Text(
                         text = "தமிழ் ↔ English Dictionary",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                        color = HeroWarmCreamOverlay.copy(alpha = 0.88f)
                     )
                 }
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = Color.White.copy(alpha = 0.16f)
+                    color = HeroWarmCreamOverlay.copy(alpha = 0.18f)
                 ) {
                     Text(
                         text = defaultDirection.shortLabel,
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = HeroWarmCreamOverlay,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                     )
                 }
@@ -314,12 +321,12 @@ private fun HeroHeader(
 private fun HeroStatPill(label: String) {
     Surface(
         shape = RoundedCornerShape(50),
-        color = Color.White.copy(alpha = 0.15f)
+        color = HeroWarmCreamOverlay.copy(alpha = 0.16f)
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimary,
+            color = HeroWarmCreamOverlay,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
         )
     }

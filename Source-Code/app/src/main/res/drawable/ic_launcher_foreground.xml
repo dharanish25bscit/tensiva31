@@ -4,34 +4,34 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Open book base -->
+    <!-- Open book base in warm cream -->
     <path
-        android:fillColor="#FBF8F3"
+        android:fillColor="#F9F2E4"
         android:pathData="M27,36 C37,33 46,35 54,40 C62,35 71,33 81,36 L81,70 C71,67 62,69 54,74 C46,69 37,67 27,70 Z" />
-    <!-- Spine shadow -->
+    <!-- Dark brown spine shadow -->
     <path
-        android:strokeColor="#1E3A5F"
+        android:strokeColor="#2E2017"
         android:strokeWidth="2.4"
         android:strokeLineCap="round"
         android:pathData="M54,40 L54,74" />
-    <!-- Saffron bookmark ribbon -->
+    <!-- Golden yellow bookmark ribbon -->
     <path
-        android:fillColor="#C86D2D"
+        android:fillColor="#D9A21B"
         android:pathData="M65,34 L73,34 L73,54 L69,50 L65,54 Z" />
-    <!-- Stylized text lines left page -->
+    <!-- Dark brown text lines left page -->
     <path
-        android:strokeColor="#1E3A5F"
+        android:strokeColor="#2E2017"
         android:strokeWidth="2.8"
         android:strokeLineCap="round"
         android:pathData="M34,46 L48,48 M34,53 L47,55 M34,60 L44,61.5" />
-    <!-- Stylized accent line right page -->
+    <!-- Sage green accent line right page -->
     <path
-        android:strokeColor="#2E6B5B"
+        android:strokeColor="#637A58"
         android:strokeWidth="2.8"
         android:strokeLineCap="round"
         android:pathData="M60,60 L74,58" />
-    <!-- Golden crown dot representing linguistic bridge -->
+    <!-- Golden yellow crown dot -->
     <path
-        android:fillColor="#E9A36B"
+        android:fillColor="#F2C95C"
         android:pathData="M54,28 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
 </vector>
