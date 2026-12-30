@@ -18,10 +18,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material.icons.outlined.VolumeUp
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -35,6 +37,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,6 +79,14 @@ fun LearnTensesScreen(
     }
     fun speak(text: String) {
         tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+    }
+    val savedLessons = remember { mutableStateListOf<String>() }
+    fun toggleSave(lessonTitle: String) {
+        if (savedLessons.contains(lessonTitle)) {
+            savedLessons.remove(lessonTitle)
+        } else {
+            savedLessons.add(lessonTitle)
+        }
     }
     Scaffold(
         topBar = {
@@ -133,6 +144,24 @@ fun LearnTensesScreen(
                 }
             }
 
+            if (savedLessons.isNotEmpty()) {
+                ElevatedCard(
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Saved for Revision (${savedLessons.size}): ${savedLessons.joinToString(", ")}",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(14.dp)
+                    )
+                }
+            }
+
             TenseSectionCard(
                 title = "1. Past Tense",
                 subtitle = "Actions that already happened.",
@@ -143,6 +172,8 @@ fun LearnTensesScreen(
                     "She ate an apple.",
                     "They played football last evening."
                 ),
+                isSaved = savedLessons.contains("1. Past Tense"),
+                onToggleSave = { toggleSave("1. Past Tense") },
                 onSpeak = ::speak
             )
 
@@ -156,6 +187,8 @@ fun LearnTensesScreen(
                     "She is reading a book.",
                     "The sun rises in the east."
                 ),
+                isSaved = savedLessons.contains("2. Present Tense"),
+                onToggleSave = { toggleSave("2. Present Tense") },
                 onSpeak = ::speak
             )
 
@@ -169,6 +202,8 @@ fun LearnTensesScreen(
                     "She will visit her friend next week.",
                     "We are going to learn Tamil."
                 ),
+                isSaved = savedLessons.contains("3. Future Tense"),
+                onToggleSave = { toggleSave("3. Future Tense") },
                 onSpeak = ::speak
             )
 
@@ -461,6 +496,8 @@ private fun TenseSectionCard(
     icon: ImageVector,
     accentColor: Color,
     examples: List<String>,
+    isSaved: Boolean,
+    onToggleSave: () -> Unit,
     onSpeak: (String) -> Unit
 ) {
     ElevatedCard(
@@ -468,33 +505,49 @@ private fun TenseSectionCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(accentColor.copy(alpha = 0.16f)),
-                    contentAlignment = Alignment.Center
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = title,
-                        tint = accentColor,
-                        modifier = Modifier.size(22.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(accentColor.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = title,
+                            tint = accentColor,
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = title,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-                Spacer(modifier = Modifier.width(12.dp))
-                Column {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                IconButton(onClick = onToggleSave) {
+                    Icon(
+                        imageVector = if (isSaved) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription = if (isSaved) "Remove from saved" else "Save for revision",
+                        tint = if (isSaved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
