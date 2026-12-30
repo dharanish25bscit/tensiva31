@@ -20,11 +20,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -48,10 +49,12 @@ import com.translia.dictionary.ui.theme.TerracottaPrimary
 
 @Composable
 fun DashboardScreen(
-    onOpenDictionary: () -> Unit,
-    onOpenSearch: () -> Unit,
+    onOpenHome: () -> Unit,
+    onOpenLearnTenses: () -> Unit,
     onOpenPractice: () -> Unit,
-    onOpenBookmarks: () -> Unit
+    onOpenQuiz: () -> Unit,
+    onOpenProgress: () -> Unit,
+    onOpenProfile: () -> Unit
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -113,7 +116,7 @@ fun DashboardScreen(
                     Surface(
                         color = Color.White.copy(alpha = 0.2f),
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.clickable(onClick = onOpenDictionary)
+                        modifier = Modifier.clickable(onClick = onOpenHome)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -165,9 +168,9 @@ fun DashboardScreen(
                 )
             }
 
-            // Quick Actions
+            // Menus
             Text(
-                text = "Quick Actions",
+                text = "Menus",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
@@ -179,17 +182,17 @@ fun DashboardScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     DashboardActionCard(
-                        title = "Dictionary",
-                        subtitle = "Browse words",
-                        icon = Icons.Outlined.MenuBook,
-                        onClick = onOpenDictionary,
+                        title = "Home",
+                        subtitle = "Explore dictionary",
+                        icon = Icons.Outlined.Home,
+                        onClick = onOpenHome,
                         modifier = Modifier.weight(1f)
                     )
                     DashboardActionCard(
-                        title = "Search",
-                        subtitle = "Find translations",
-                        icon = Icons.Outlined.Search,
-                        onClick = onOpenSearch,
+                        title = "Learn Tenses",
+                        subtitle = "Grammar & rules",
+                        icon = Icons.Outlined.MenuBook,
+                        onClick = onOpenLearnTenses,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -199,16 +202,35 @@ fun DashboardScreen(
                 ) {
                     DashboardActionCard(
                         title = "Practice",
-                        subtitle = "Take a quiz",
+                        subtitle = "Daily exercises",
                         icon = Icons.Outlined.School,
                         onClick = onOpenPractice,
                         modifier = Modifier.weight(1f)
                     )
                     DashboardActionCard(
-                        title = "Saved",
-                        subtitle = "Your bookmarks",
-                        icon = Icons.Outlined.BookmarkBorder,
-                        onClick = onOpenBookmarks,
+                        title = "Quiz",
+                        subtitle = "Test your skills",
+                        icon = Icons.Outlined.Quiz,
+                        onClick = onOpenQuiz,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    DashboardActionCard(
+                        title = "Progress",
+                        subtitle = "Track your growth",
+                        icon = Icons.Outlined.TrendingUp,
+                        onClick = onOpenProgress,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DashboardActionCard(
+                        title = "Profile",
+                        subtitle = "Account & settings",
+                        icon = Icons.Outlined.Person,
+                        onClick = onOpenProfile,
                         modifier = Modifier.weight(1f)
                     )
                 }
