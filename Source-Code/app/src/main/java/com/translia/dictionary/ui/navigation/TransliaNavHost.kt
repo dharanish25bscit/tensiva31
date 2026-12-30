@@ -148,13 +148,13 @@ fun TransliaNavHost(
 
             composable(TransliaDestination.Dashboard.route) {
                 DashboardScreen(
-                    onOpenDictionary = {
+                    onOpenHome = {
                         navController.navigate(TransliaDestination.Home.route) {
                             launchSingleTop = true
                         }
                     },
-                    onOpenSearch = {
-                        navController.navigate("search") {
+                    onOpenLearnTenses = {
+                        navController.navigate(TransliaDestination.LearnTenses.route) {
                             launchSingleTop = true
                         }
                     },
@@ -163,12 +163,58 @@ fun TransliaNavHost(
                             launchSingleTop = true
                         }
                     },
-                    onOpenBookmarks = {
-                        navController.navigate(TransliaDestination.Bookmarks.route) {
+                    onOpenQuiz = {
+                        navController.navigate(TransliaDestination.Quiz.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenProgress = {
+                        navController.navigate(TransliaDestination.Progress.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenProfile = {
+                        navController.navigate(TransliaDestination.Profile.route) {
                             launchSingleTop = true
                         }
                     }
                 )
+            }
+
+            composable(TransliaDestination.LearnTenses.route) {
+                HomeScreen(
+                    appContainer = appContainer,
+                    defaultDirection = defaultDirection,
+                    onOpenSearch = { query, direction ->
+                        navController.navigate(TransliaDestination.Search.createRoute(query, direction))
+                    },
+                    onOpenWord = { wordId ->
+                        navController.navigate(TransliaDestination.WordDetail.createRoute(wordId))
+                    },
+                    onOpenCategory = { categoryName ->
+                        navController.navigate(TransliaDestination.CategoryWords.createRoute(categoryName))
+                    },
+                    onOpenPractice = {
+                        navController.navigate(TransliaDestination.Practice.route)
+                    }
+                )
+            }
+
+            composable(TransliaDestination.Quiz.route) {
+                PracticeScreen(appContainer = appContainer)
+            }
+
+            composable(TransliaDestination.Progress.route) {
+                BookmarksScreen(
+                    appContainer = appContainer,
+                    onOpenWord = { wordId ->
+                        navController.navigate(TransliaDestination.WordDetail.createRoute(wordId))
+                    }
+                )
+            }
+
+            composable(TransliaDestination.Profile.route) {
+                SettingsScreen(appContainer = appContainer)
             }
 
             composable(TransliaDestination.SignUp.route) {
