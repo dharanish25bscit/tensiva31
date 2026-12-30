@@ -12,17 +12,24 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,6 +66,21 @@ private val futureRefs = listOf(
 fun TenseQuickReferenceScreen(
     onBack: () -> Unit
 ) {
+    var searchQuery by remember { mutableStateOf("") }
+    val query = searchQuery.trim().lowercase()
+
+    fun filterItems(items: List<TenseReferenceItem>): List<TenseReferenceItem> {
+        if (query.isEmpty()) return items
+        return items.filter {
+            it.name.lowercase().contains(query) ||
+                it.structure.lowercase().contains(query) ||
+                it.example.lowercase().contains(query)
+        }
+    }
+
+    val filteredPresent = filterItems(presentRefs)
+    val filteredPast = filterItems(pastRefs)
+    val filteredFuture = filterItems(futureRefs)
     Scaffold(
         topBar = {
             TopAppBar(
@@ -91,9 +113,47 @@ fun TenseQuickReferenceScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            ReferenceGroupCard(title = "Present Tenses", items = presentRefs)
-            ReferenceGroupCard(title = "Past Tenses", items = pastRefs)
-            ReferenceGroupCard(title = "Future Tenses", items = futureRefs)
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                placeholder = { Text("Search tense topics, rules, or examples...") },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Outlined.Search,
+                        contentDescription = "Search"
+                    )
+                },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { searchQuery = "" }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Clear,
+                                contentDescription = "Clear search"
+                            )
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            if (filteredPresent.isNotEmpty()) {
+                ReferenceGroupCard(title = "Present Tenses", items = filteredPresent)
+            }
+            if (filteredPast.isNotEmpty()) {
+                ReferenceGroupCard(title = "Past Tenses", items = filteredPast)
+            }
+            if (filteredFuture.isNotEmpty()) {
+                ReferenceGroupCard(title = "Future Tenses", items = filteredFuture)
+            }
+            if (filteredPresent.isEmpty() && filteredPast.isEmpty() && filteredFuture.isEmpty()) {
+                Text(
+                    text = "No matching tense topics, rules, or examples found.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
 }
