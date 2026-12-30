@@ -27,6 +27,7 @@ sealed class TransliaDestination(val route: String) {
     data object FutureTenses : TransliaDestination("future_tenses")
     data object GrammarPractice : TransliaDestination("grammar_practice")
     data object FillInBlank : TransliaDestination("fill_in_blank")
+    data object TenseErrorCorrection : TransliaDestination("tense_error_correction")
     data object Quiz : TransliaDestination("quiz")
     data object Progress : TransliaDestination("progress")
     data object Profile : TransliaDestination("profile")

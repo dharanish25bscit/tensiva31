@@ -87,7 +87,8 @@ private val dailyExercises = listOf(
 @Composable
 fun GrammarPracticeScreen(
     onBack: () -> Unit,
-    onOpenFillInBlank: () -> Unit = {}
+    onOpenFillInBlank: () -> Unit = {},
+    onOpenErrorCorrection: () -> Unit = {}
 ) {
     var currentIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
@@ -197,6 +198,17 @@ fun GrammarPracticeScreen(
                 ) {
                     Text(
                         text = "Try Fill-in-the-Blank Exercise",
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = onOpenErrorCorrection,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "Try Fix Tense Mistakes",
                         fontWeight = FontWeight.SemiBold
                     )
                 }
