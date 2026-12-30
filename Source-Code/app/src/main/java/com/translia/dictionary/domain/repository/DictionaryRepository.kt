@@ -22,7 +22,8 @@ interface DictionaryRepository {
         query: String,
         direction: LanguageDirection,
         partOfSpeech: PartOfSpeech?,
-        tamilStartingLetter: String? = null
+        tamilStartingLetter: String? = null,
+        englishStartingLetter: String? = null
     ): List<DictionaryEntry>
     suspend fun getWordsByCategory(category: String): List<DictionaryEntry>
     suspend fun getAllEntries(): List<DictionaryEntry>

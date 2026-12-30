@@ -19,6 +19,7 @@ data class SearchUiState(
     val direction: LanguageDirection = LanguageDirection.AUTO,
     val selectedPos: PartOfSpeech? = null,
     val selectedTamilLetter: String? = null,
+    val selectedEnglishLetter: String? = null,
     val results: List<DictionaryEntry> = emptyList(),
     val isLoading: Boolean = true
 )
@@ -51,7 +52,8 @@ class SearchViewModel(
         _uiState.update {
             it.copy(
                 direction = direction,
-                selectedTamilLetter = if (direction == LanguageDirection.ENGLISH_TO_TAMIL) null else it.selectedTamilLetter
+                selectedTamilLetter = if (direction == LanguageDirection.ENGLISH_TO_TAMIL) null else it.selectedTamilLetter,
+                selectedEnglishLetter = if (direction == LanguageDirection.TAMIL_TO_ENGLISH) null else it.selectedEnglishLetter
             )
         }
         executeSearch()
@@ -66,14 +68,51 @@ class SearchViewModel(
 
     fun onTamilLetterSelected(letter: String?) {
         _uiState.update { current ->
-            current.copy(selectedTamilLetter = if (current.selectedTamilLetter == letter) null else letter)
+            current.copy(
+                selectedTamilLetter = if (current.selectedTamilLetter == letter) null else letter,
+                selectedEnglishLetter = null
+            )
         }
         executeSearch()
     }
 
+    fun onEnglishLetterSelected(letter: String?) {
+        _uiState.update { current ->
+            current.copy(
+                selectedEnglishLetter = if (current.selectedEnglishLetter == letter) null else letter,
+                selectedTamilLetter = null
+            )
+        }
+        executeSearch()
+    }
+
+    fun openOrSearchRelatedWord(word: String, onFound: (Int) -> Unit) {
+        viewModelScope.launch {
+            val match = repository.findEntryByWord(word)
+            if (match != null) {
+                onFound(match.id)
+            } else {
+                _uiState.update {
+                    it.copy(
+                        query = word,
+                        selectedTamilLetter = null,
+                        selectedEnglishLetter = null,
+                        selectedPos = null
+                    )
+                }
+                executeSearch()
+            }
+        }
+    }
+
     fun clearFilters() {
         _uiState.update {
-            it.copy(query = "", selectedPos = null, selectedTamilLetter = null)
+            it.copy(
+                query = "",
+                selectedPos = null,
+                selectedTamilLetter = null,
+                selectedEnglishLetter = null
+            )
         }
         executeSearch()
     }
@@ -110,7 +149,8 @@ class SearchViewModel(
                 query = current.query,
                 direction = current.direction,
                 partOfSpeech = current.selectedPos,
-                tamilStartingLetter = current.selectedTamilLetter
+                tamilStartingLetter = current.selectedTamilLetter,
+                englishStartingLetter = current.selectedEnglishLetter
             )
             _uiState.update { it.copy(results = matches, isLoading = false) }
         }

@@ -102,12 +102,20 @@ class DictionaryRepositoryImpl(
         query: String,
         direction: LanguageDirection,
         partOfSpeech: PartOfSpeech?,
-        tamilStartingLetter: String?
+        tamilStartingLetter: String?,
+        englishStartingLetter: String?
     ): List<DictionaryEntry> {
         ensureSeeded()
         return withContext(Dispatchers.IO) {
             val all = dbHelper.getAllEntries()
-            SearchMatcher.rankAndFilter(all, query, direction, partOfSpeech, tamilStartingLetter)
+            SearchMatcher.rankAndFilter(
+                all,
+                query,
+                direction,
+                partOfSpeech,
+                tamilStartingLetter,
+                englishStartingLetter
+            )
         }
     }
 

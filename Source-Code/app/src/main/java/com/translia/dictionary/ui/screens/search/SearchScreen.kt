@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -140,8 +142,28 @@ fun SearchScreen(
             )
         }
 
-        // Tamil Alphabet Quick-Index Bar when browsing Tamil → English or Auto
-        if (state.direction != LanguageDirection.ENGLISH_TO_TAMIL) {
+        // Alphabet Quick-Index Bar matching active direction (தமிழ் or A–Z)
+        if (state.direction == LanguageDirection.ENGLISH_TO_TAMIL) {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                item {
+                    TamilIndexChip(
+                        label = "All",
+                        selected = state.selectedEnglishLetter == null,
+                        onClick = { vm.onEnglishLetterSelected(null) }
+                    )
+                }
+                items(SearchMatcher.quickEnglishLetters) { letter ->
+                    TamilIndexChip(
+                        label = letter,
+                        selected = state.selectedEnglishLetter == letter,
+                        onClick = { vm.onEnglishLetterSelected(letter) }
+                    )
+                }
+            }
+        } else {
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -193,7 +215,7 @@ fun SearchScreen(
         }
 
         // Quick suggestions when query is empty
-        if (state.query.isBlank() && state.selectedTamilLetter == null) {
+        if (state.query.isBlank() && state.selectedTamilLetter == null && state.selectedEnglishLetter == null) {
             val suggestions = if (isTamilFirst) tamilSuggestions else englishSuggestions
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 2.dp),
@@ -219,9 +241,10 @@ fun SearchScreen(
                 append("${state.results.size} ")
                 append(if (state.results.size == 1) "entry" else "entries")
                 state.selectedTamilLetter?.let { append(" starting with '$it'") }
+                state.selectedEnglishLetter?.let { append(" starting with '$it'") }
                 if (state.query.isNotBlank()) {
                     append(" for \"${state.query.trim()}\"")
-                } else if (state.selectedTamilLetter == null) {
+                } else if (state.selectedTamilLetter == null && state.selectedEnglishLetter == null) {
                     append(if (isTamilFirst) " (அ–வ)" else " (A–Z)")
                 }
             }
@@ -233,7 +256,9 @@ fun SearchScreen(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            if (state.query.isNotBlank() || state.selectedPos != null || state.selectedTamilLetter != null) {
+            if (state.query.isNotBlank() || state.selectedPos != null ||
+                state.selectedTamilLetter != null || state.selectedEnglishLetter != null
+            ) {
                 TextButton(onClick = vm::clearFilters) {
                     Text("Reset", style = MaterialTheme.typography.labelMedium)
                 }
@@ -268,7 +293,10 @@ fun SearchScreen(
                         onToggleBookmark = { vm.toggleBookmark(entry.id) },
                         onSpeakTamil = { vm.speakTamil(entry) },
                         onSpeakEnglish = { vm.speakEnglish(entry) },
-                        onSpeakExample = { ex -> vm.speakSentence(ex.tamil, ex.transliteration) }
+                        onSpeakExample = { ex -> vm.speakSentence(ex.tamil, ex.transliteration) },
+                        onRelatedClick = { relatedWord ->
+                            vm.openOrSearchRelatedWord(relatedWord, onFound = onOpenWord)
+                        }
                     )
                 }
                 item { Spacer(modifier = Modifier.height(10.dp)) }
@@ -308,6 +336,7 @@ private fun TamilIndexChip(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RichDictionaryCard(
     entry: DictionaryEntry,
@@ -316,7 +345,8 @@ private fun RichDictionaryCard(
     onToggleBookmark: () -> Unit,
     onSpeakTamil: () -> Unit,
     onSpeakEnglish: () -> Unit,
-    onSpeakExample: (com.translia.dictionary.domain.model.ExampleSentence) -> Unit
+    onSpeakExample: (com.translia.dictionary.domain.model.ExampleSentence) -> Unit,
+    onRelatedClick: (String) -> Unit
 ) {
     Surface(
         modifier = Modifier
@@ -433,6 +463,70 @@ private fun RichDictionaryCard(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
+            }
+
+            // Synonyms & Antonyms inline chips (clickable)
+            if (entry.synonyms.isNotEmpty() || entry.antonyms.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
+                if (entry.synonyms.isNotEmpty()) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "Syn:",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.tertiary,
+                            modifier = Modifier.padding(top = 4.dp, end = 2.dp)
+                        )
+                        entry.synonyms.take(3).forEach { syn ->
+                            Surface(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .clickable { onRelatedClick(syn) },
+                                shape = RoundedCornerShape(50),
+                                color = MaterialTheme.colorScheme.tertiaryContainer
+                            ) {
+                                Text(
+                                    text = syn,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+                if (entry.antonyms.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = "Ant:",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.padding(top = 4.dp, end = 2.dp)
+                        )
+                        entry.antonyms.take(3).forEach { ant ->
+                            Surface(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .clickable { onRelatedClick(ant) },
+                                shape = RoundedCornerShape(50),
+                                color = MaterialTheme.colorScheme.secondaryContainer
+                            ) {
+                                Text(
+                                    text = ant,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                    }
+                }
             }
 
             // Example sentence block right inside the dictionary card

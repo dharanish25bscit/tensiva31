@@ -12,6 +12,8 @@ object SearchMatcher {
         "அ", "ஆ", "இ", "உ", "எ", "ஒ", "க", "ச", "த", "ந", "ப", "ம", "ய", "வ"
     )
 
+    val quickEnglishLetters: List<String> = ('A'..'Z').map { it.toString() }
+
     fun containsTamilScript(text: String): Boolean = tamilUnicodeRegex.containsMatchIn(text)
 
     fun resolveDirection(query: String, selected: LanguageDirection): LanguageDirection {
@@ -58,12 +60,22 @@ object SearchMatcher {
         return entries.filter { it.tamilWord.trim().startsWith(clean) }
     }
 
+    fun filterByEnglishStartingLetter(
+        entries: List<DictionaryEntry>,
+        letter: String?
+    ): List<DictionaryEntry> {
+        val clean = letter?.trim().orEmpty()
+        if (clean.isEmpty()) return entries
+        return entries.filter { it.englishWord.trim().startsWith(clean, ignoreCase = true) }
+    }
+
     fun rankAndFilter(
         entries: List<DictionaryEntry>,
         query: String,
         direction: LanguageDirection,
         partOfSpeech: PartOfSpeech?,
-        tamilStartingLetter: String? = null
+        tamilStartingLetter: String? = null,
+        englishStartingLetter: String? = null
     ): List<DictionaryEntry> {
         val posFiltered = if (partOfSpeech == null) {
             entries
@@ -71,7 +83,8 @@ object SearchMatcher {
             entries.filter { it.partOfSpeech == partOfSpeech }
         }
 
-        val letterFiltered = filterByTamilStartingLetter(posFiltered, tamilStartingLetter)
+        val tamilFiltered = filterByTamilStartingLetter(posFiltered, tamilStartingLetter)
+        val letterFiltered = filterByEnglishStartingLetter(tamilFiltered, englishStartingLetter)
 
         val trimmed = query.trim()
         if (trimmed.isEmpty()) {

@@ -97,6 +97,33 @@ class SearchMatcherTest {
         assertEquals("அன்பு", results.first().tamilWord)
     }
 
+    @Test
+    fun filtersByEnglishStartingLetter() {
+        val results = SearchMatcher.rankAndFilter(
+            entries = sampleEntries,
+            query = "",
+            direction = LanguageDirection.ENGLISH_TO_TAMIL,
+            partOfSpeech = null,
+            englishStartingLetter = "W"
+        )
+        assertEquals(1, results.size)
+        assertEquals("Water", results.first().englishWord)
+    }
+
+    @Test
+    fun matchesEntryBySynonym() {
+        val withSyn = sampleEntries.map {
+            if (it.englishWord == "Love") it.copy(synonyms = listOf("Affection", "Compassion")) else it
+        }
+        val results = SearchMatcher.rankAndFilter(
+            entries = withSyn,
+            query = "affection",
+            direction = LanguageDirection.ENGLISH_TO_TAMIL,
+            partOfSpeech = null
+        )
+        assertEquals("Love", results.first().englishWord)
+    }
+
     private fun entry(
         id: Int,
         en: String,
