@@ -1,5 +1,6 @@
 package com.translia.dictionary.ui.screens.tenses
 
+import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Update
+import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
@@ -32,13 +34,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.util.Locale
 import com.translia.dictionary.ui.theme.GoldenYellowSecondary
 import com.translia.dictionary.ui.theme.SageGreenTertiary
 import com.translia.dictionary.ui.theme.TerracottaPrimary
@@ -52,6 +58,25 @@ fun LearnTensesScreen(
     onOpenFutureTenses: () -> Unit = {},
     onOpenQuickReference: () -> Unit = {}
 ) {
+    val context = LocalContext.current
+    val tts = remember {
+        var engine: TextToSpeech? = null
+        engine = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                engine?.language = Locale.US
+            }
+        }
+        engine
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            tts.stop()
+            tts.shutdown()
+        }
+    }
+    fun speak(text: String) {
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -117,7 +142,8 @@ fun LearnTensesScreen(
                     "I walked to school yesterday.",
                     "She ate an apple.",
                     "They played football last evening."
-                )
+                ),
+                onSpeak = ::speak
             )
 
             TenseSectionCard(
@@ -129,7 +155,8 @@ fun LearnTensesScreen(
                     "I walk to school every day.",
                     "She is reading a book.",
                     "The sun rises in the east."
-                )
+                ),
+                onSpeak = ::speak
             )
 
             TenseSectionCard(
@@ -141,7 +168,8 @@ fun LearnTensesScreen(
                     "I will walk to school tomorrow.",
                     "She will visit her friend next week.",
                     "We are going to learn Tamil."
-                )
+                ),
+                onSpeak = ::speak
             )
 
             // Positive Sentence Formation Section
@@ -432,7 +460,8 @@ private fun TenseSectionCard(
     subtitle: String,
     icon: ImageVector,
     accentColor: Color,
-    examples: List<String>
+    examples: List<String>,
+    onSpeak: (String) -> Unit
 ) {
     ElevatedCard(
         shape = RoundedCornerShape(18.dp),
@@ -482,12 +511,31 @@ private fun TenseSectionCard(
             Spacer(modifier = Modifier.height(6.dp))
 
             examples.forEach { example ->
-                Text(
-                    text = "• $example",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(vertical = 2.dp)
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "• $example",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(vertical = 2.dp)
+                    )
+                    IconButton(
+                        onClick = { onSpeak(example) },
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.VolumeUp,
+                            contentDescription = "Pronounce sentence",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
             }
         }
     }
